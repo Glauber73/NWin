@@ -16,3 +16,5 @@ Espaço controlado para organizar desenvolvimento, auditorias, experimentos, evi
 - [Registros técnicos](registros/README.md)
 - [Modelos](modelos/README.md)
 - [Decisões](decisoes/README.md)
+
+- [Plano mestre de testes — NanoMol alpha28](auditorias/NanoMol/PLANO_MESTRE_TESTES_ALPHA28.md)
