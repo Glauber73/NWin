@@ -1,0 +1,43 @@
+name: Rust native bridge
+
+on:
+  push:
+    branches:
+      - "laboratorio/**"
+    paths:
+      - "rust_core/**"
+      - "nanocore/ponte_rust.py"
+      - "tests/test_ponte_rust_native_compiled.py"
+      - "scripts/validar_rust_nativo.sh"
+      - ".github/workflows/rust-native.yml"
+  pull_request:
+    paths:
+      - "rust_core/**"
+      - "nanocore/ponte_rust.py"
+      - "tests/test_ponte_rust_native_compiled.py"
+      - "scripts/validar_rust_nativo.sh"
+      - ".github/workflows/rust-native.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rust-native:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install stable Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Run native Rust and Python ABI validation
+        env:
+          PYTHONPATH: .
+        run: sh scripts/validar_rust_nativo.sh
