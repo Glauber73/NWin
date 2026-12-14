@@ -6,12 +6,18 @@ on:
       - laboratorio/organizacao-inicial
     paths:
       - "rust_core/**"
+      - "nanocore/**"
+      - "tests/test_ponte_rust_native_compiled.py"
+      - "laboratorio/snapshots/NanoMol-alpha28-R4/**"
       - ".github/workflows/nanomol-rust-native.yml"
   pull_request:
     branches:
       - laboratorio/organizacao-inicial
     paths:
       - "rust_core/**"
+      - "nanocore/**"
+      - "tests/test_ponte_rust_native_compiled.py"
+      - "laboratorio/snapshots/NanoMol-alpha28-R4/**"
       - ".github/workflows/nanomol-rust-native.yml"
   workflow_dispatch:
 
@@ -20,7 +26,7 @@ permissions:
 
 jobs:
   rust-native:
-    name: Rust ABI tests and release library
+    name: Rust ABI and Python ctypes integration
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout laboratory branch
@@ -33,6 +39,7 @@ jobs:
         run: |
           rustc --version
           cargo --version
+          python3 --version
 
       - name: Run Rust unit and ABI contract tests
         run: cargo test --offline --manifest-path rust_core/Cargo.toml
@@ -44,3 +51,16 @@ jobs:
         run: |
           test -s rust_core/target/release/libnanocore_triade_rs.so
           nm -D --defined-only rust_core/target/release/libnanocore_triade_rs.so | grep -E 'nanocore_(sgd_fit|sgd_fit_ponderado|born_eval|peso_temporal)'
+
+      - name: Restore exact R4 Python bridge
+        run: |
+          mkdir -p nanocore
+          base64 -d laboratorio/snapshots/NanoMol-alpha28-R4/nanocore/ponte_rust.py.gz.b64 | gzip -dc > nanocore/ponte_rust.py
+          echo "34ca98badb60fd0f5f424e08ee6e2e950d6e3c4316c1e0b7c11cfe458fa208ed  nanocore/ponte_rust.py" | sha256sum --check
+
+      - name: Run real ctypes integration tests
+        env:
+          PYTHONPATH: .
+        run: |
+          test -s rust_core/target/release/libnanocore_triade_rs.so
+          python3 -m unittest discover -s tests -p 'test_ponte_rust_native_compiled.py' -v
