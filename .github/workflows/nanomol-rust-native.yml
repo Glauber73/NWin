@@ -4,21 +4,9 @@ on:
   push:
     branches:
       - laboratorio/organizacao-inicial
-    paths:
-      - "rust_core/**"
-      - "nanocore/**"
-      - "tests/test_ponte_rust_native_compiled.py"
-      - "laboratorio/snapshots/NanoMol-alpha28-R4/**"
-      - ".github/workflows/nanomol-rust-native.yml"
   pull_request:
     branches:
       - laboratorio/organizacao-inicial
-    paths:
-      - "rust_core/**"
-      - "nanocore/**"
-      - "tests/test_ponte_rust_native_compiled.py"
-      - "laboratorio/snapshots/NanoMol-alpha28-R4/**"
-      - ".github/workflows/nanomol-rust-native.yml"
   workflow_dispatch:
 
 permissions:
