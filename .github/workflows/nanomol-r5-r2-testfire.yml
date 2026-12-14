@@ -1,0 +1,205 @@
+name: NanoMol R5-R2 Teste de Fogo
+
+on:
+  workflow_dispatch:
+    inputs:
+      archive_url:
+        description: URL HTTPS do ZIP R5/R2 publicado em um GitHub Release
+        required: true
+        type: string
+      archive_sha256:
+        description: SHA-256 esperado do ZIP R5/R2
+        required: true
+        default: ab4670fd6afc8dfe9094848bc78363e713252bf1645aacf0074ead3ad87e9e7d
+        type: string
+      suite:
+        description: Bateria a executar
+        required: true
+        default: full
+        type: choice
+        options:
+          - smoke
+          - performance
+          - full
+      qt_backend:
+        description: Binding Qt real para a bateria gráfica headless
+        required: true
+        default: none
+        type: choice
+        options:
+          - none
+          - pyqt5
+          - pyqt6
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nanomol-r5-r2-testfire-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  testfire:
+    name: Teste de fogo Python / Qt / desempenho
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      PYTHONUNBUFFERED: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      QT_QPA_PLATFORM: offscreen
+      NANOCORE_HOME: ${{ runner.temp }}/nanomol-data
+      HOME: ${{ runner.temp }}/nanomol-home
+    steps:
+      - name: Preparar runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$NANOCORE_HOME" "$HOME" "$RUNNER_TEMP/nanomol-results"
+          {
+            echo "Data UTC: $(date -u +%FT%TZ)"
+            echo "Kernel: $(uname -a)"
+            echo "CPU: $(grep -m1 'model name' /proc/cpuinfo || true)"
+            echo "Memória: $(grep MemTotal /proc/meminfo || true)"
+            echo "Disco: $(df -h "$RUNNER_TEMP" | tail -1)"
+          } | tee "$RUNNER_TEMP/nanomol-results/runner.txt"
+
+      - name: Checkout laboratório
+        uses: actions/checkout@v4
+
+      - name: Preparar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Instalar ferramentas de teste
+        shell: bash
+        env:
+          QT_BACKEND: ${{ inputs.qt_backend }}
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y build-essential nodejs
+          python -m pip install --upgrade pip
+          python -m pip install pytest==9.0.2 pytest-timeout==2.4.0 psutil
+          case "$QT_BACKEND" in
+            pyqt5) python -m pip install PyQt5 ;;
+            pyqt6) python -m pip install PyQt6 ;;
+            none) ;;
+            *) echo "Backend Qt inválido: $QT_BACKEND" >&2; exit 2 ;;
+          esac
+          {
+            python --version
+            python -m pytest --version
+            gcc --version | head -1
+            node --version
+            bash --version | head -1
+            python -m pip freeze
+          } > "$RUNNER_TEMP/nanomol-results/toolchain.txt"
+
+      - name: Baixar e verificar a fonte R5/R2
+        shell: bash
+        env:
+          ARCHIVE_URL: ${{ inputs.archive_url }}
+          EXPECTED_SHA256: ${{ inputs.archive_sha256 }}
+        run: |
+          set -euo pipefail
+          case "$ARCHIVE_URL" in
+            https://github.com/Glauber73/NWin/releases/download/*/NanoMol-0.6.0-alpha28-R5-R2-Qt-Compatibility.zip) ;;
+            *) echo "Use a URL HTTPS do asset R5/R2 em GitHub Releases." >&2; exit 2 ;;
+          esac
+          [[ "$EXPECTED_SHA256" =~ ^[0-9a-fA-F]{64}$ ]] || {
+            echo "SHA-256 inválido." >&2; exit 2;
+          }
+          archive="$RUNNER_TEMP/NanoMol-R5-R2.zip"
+          curl --fail --location --retry 3 --retry-delay 2 --proto '=https' --proto-redir '=https' "$ARCHIVE_URL" --output "$archive"
+          printf '%s  %s\n' "$EXPECTED_SHA256" "$archive" | sha256sum --check
+          mkdir -p "$RUNNER_TEMP/nanomol-source"
+          unzip -q "$archive" -d "$RUNNER_TEMP/nanomol-source"
+          project_root="$(find "$RUNNER_TEMP/nanomol-source" -mindepth 2 -maxdepth 3 -type f -name VERSION -printf '%h\n' | head -1)"
+          test -n "$project_root"
+          test "$(cat "$project_root/VERSION")" = "0.6.0-alpha28"
+          test -f "$project_root/evidencias/SHA256SUMS_R5_R2.txt"
+          (cd "$project_root" && sha256sum --check evidencias/SHA256SUMS_R5_R2.txt)
+          echo "NANOMOL_PROJECT_ROOT=$project_root" >> "$GITHUB_ENV"
+          echo "ZIP_SHA256=$EXPECTED_SHA256" >> "$GITHUB_ENV"
+          echo "ZIP_BYTES=$(stat -c '%s' "$archive")" >> "$GITHUB_ENV"
+          echo "Project root: $project_root" | tee "$RUNNER_TEMP/nanomol-results/source.txt"
+
+      - name: Verificação estática e inicialização headless
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$NANOMOL_PROJECT_ROOT"
+          python -m compileall -q -f nanocore nanomol atomic_mol_core
+          bash -n nano-gui.sh nano-ui.sh nano-shell.sh
+          ./nano-shell.sh --status --json > "$RUNNER_TEMP/nanomol-results/shell-status.json"
+          python - <<'PY'
+          import json, os
+          p = os.path.join(os.environ["RUNNER_TEMP"], "nanomol-results", "shell-status.json")
+          with open(p, encoding="utf-8") as f:
+              data = json.load(f)
+          print("Shell status JSON válido; campos:", ", ".join(sorted(data)))
+          PY
+
+      - name: Descobrir inventário de testes
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$NANOMOL_PROJECT_ROOT"
+          python -m pytest --collect-only -q tests > "$RUNNER_TEMP/nanomol-results/collection.txt"
+          tail -5 "$RUNNER_TEMP/nanomol-results/collection.txt"
+
+      - name: Executar bateria selecionada
+        shell: bash
+        env:
+          SUITE: ${{ inputs.suite }}
+          QT_BACKEND: ${{ inputs.qt_backend }}
+        run: |
+          set -uo pipefail
+          cd "$NANOMOL_PROJECT_ROOT"
+          export NANOCORE_QT_API=""
+          if [[ "$QT_BACKEND" == "pyqt5" ]]; then export NANOCORE_QT_API=pyqt5; fi
+          if [[ "$QT_BACKEND" == "pyqt6" ]]; then export NANOCORE_QT_API=pyqt6; fi
+          case "$SUITE" in
+            smoke)
+              tests=(
+                tests/test_qt_compat.py
+                tests/test_gui_smoke.py
+                tests/test_gui_layout.py
+                tests/test_a13_perf.py
+                tests/test_a15_bridge_perf.py
+                tests/test_a15_ui_perf.py
+                tests/test_nanomol_v060_eventos_empiricos.py
+                tests/test_nanomol_v060_feedback_runtime.py
+                tests/test_nanomol_v060_livro_sqlite.py
+              )
+              ;;
+            performance)
+              tests=(
+                tests/test_a13_perf.py
+                tests/test_a15_bridge_perf.py
+                tests/test_a15_ui_perf.py
+                tests/test_perf_antes_depois.py
+                tests/test_perf_governador.py
+                tests/test_perf_prescricao.py
+                tests/test_pet010_desempenho.py
+              )
+              ;;
+            full) tests=(tests) ;;
+            *) echo "Perfil de suíte inválido: $SUITE" >&2; exit 2 ;;
+          esac
+          set +e
+          /usr/bin/time -v -o "$RUNNER_TEMP/nanomol-results/time.txt" python -m pytest "${tests[@]}" -q -W error::ResourceWarning --timeout=90 --timeout-method=signal --durations=50 --junitxml="$RUNNER_TEMP/nanomol-results/junit.xml" 2>&1 | tee "$RUNNER_TEMP/nanomol-results/pytest.log"
+          rc=${PIPESTATUS[0]}
+          set -e
+          echo "$rc" > "$RUNNER_TEMP/nanomol-results/pytest-exit-code.txt"
+          exit "$rc"
+
+      - name: Publicar evidências da execução
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nanomol-r5-r2-testfire-${{ inputs.suite }}-${{ inputs.qt_backend }}
+          path: ${{ runner.temp }}/nanomol-results/
+          if-no-files-found: warn
+          retention-days: 30
