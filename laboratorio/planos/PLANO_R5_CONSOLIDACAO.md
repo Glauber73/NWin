@@ -67,7 +67,17 @@ Antes de mudar:
 
 ## Frente C — integração cognitiva
 
-### C1. Mapear o caminho real
+### C1. Estado encontrado na inspeção
+A leitura estática encontrou dois caminhos de aprendizagem que ainda não formam um único circuito:
+
+- `nanocore/gui_bridge.py` coleta o resultado real de uma execução e, para mutações `causal_universal`, chama `registrar_resultado_cristal()`;
+- `registrar_resultado_cristal()` grava regras no arquivo `cristais_universais.json`;
+- `CristalizadorMolecular` guarda moléculas/cristais em SQLite;
+- `LivroDeFatos` é definido e testado, e `PulsoOrbital` consome a interface do Livro, mas a busca estática não encontrou `LivroDeFatos()` instanciado no runtime de produção.
+
+Não presumir que o registro JSON, o cristal SQLite e o Livro de Fatos já compartilham identidade, proveniência ou eventos. Essa ligação precisa ser projetada e demonstrada.
+
+### C2. Mapear o caminho alvo
 Desenhar o fluxo de dados e eventos entre:
 - indução empírica e resultados de execução;
 - Tríade e geração/seleção de hipóteses;
@@ -77,7 +87,7 @@ Desenhar o fluxo de dados e eventos entre:
 
 Cada transição precisa dizer: entrada, saída, identificador de correlação, fonte, confiança/estado, efeito persistido e condição de falha.
 
-### C2. Cenários controlados
+### C3. Cenários controlados
 Construir fixtures em diretórios temporários com:
 - caso positivo: evidência suficiente e reparação validada;
 - caso negativo: hipótese refutada e não cristalizada como solução;
