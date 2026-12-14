@@ -45,9 +45,10 @@
 - Corrigir filtros para que pull requests destinados a `main` e pushes na linha principal sejam cobertos.
 - Executar `cargo test --offline`, build release e testes Python via `ctypes` usando a biblioteca recém-compilada.
 - Guardar versão de Rust/Cargo, artefato, logs e resultado.
+- **Concluído no PR #4:** 5 testes Rust passaram; biblioteca release e quatro símbolos exportados verificados; hash da ponte R4 conferido; 4 testes ctypes passaram em Ubuntu 24.04.5, Rust/Cargo 1.100.1 e Python 3.12.3. [Log da execução](https://github.com/Glauber73/NWin/actions/runs/49209316920).
 
 ### B2. Revisão do contrato
-A leitura estática atual de `rust_core/src/lib.rs` encontrou riscos que precisam ser resolvidos antes de ampliar o uso da ABI:
+A execução CI do contrato atual passou, mas a leitura estática de `rust_core/src/lib.rs` encontrou riscos que precisam ser resolvidos antes de ampliar o uso da ABI:
 
 - cálculos de comprimento como `n * d`, `k_ok * d` e `k_fl * d` sem `checked_mul`;
 - funções SGD com retorno `void`, que silenciam entradas inválidas por retorno antecipado;
@@ -63,7 +64,7 @@ Antes de mudar:
 5. adicionar testes para dimensões inválidas, overflow, ponteiros nulos e resultados não finitos;
 6. só então implementar e validar em CI.
 
-**Aceite:** Cargo passa, biblioteca release é produzida, os quatro testes nativos via `ctypes` executam sem skip e os resultados numéricos ficam dentro de tolerâncias definidas contra o fallback Python.
+**Aceite inicial cumprido no runner Ubuntu 24.04:** Cargo passou, biblioteca release foi produzida, os quatro testes nativos via `ctypes` executaram sem skip e as comparações implementadas passaram. A etapa seguinte é endurecer a ABI e ampliar casos de fronteira; a aprovação atual não cobre todas as entradas inválidas.
 
 ## Frente C — integração cognitiva
 
@@ -97,6 +98,9 @@ Construir fixtures em diretórios temporários com:
 
 **Aceite:** pelo menos um teste ponta a ponta demonstra o encadeamento completo, e os cenários negativos impedem aprendizado indevido. Testes unitários dos componentes não substituem esse gate.
 
+### Pendência de integração confirmada
+A inspeção não encontrou `LivroDeFatos()` instanciado no runtime de produção. O fluxo empírico do `gui_bridge` registra determinados resultados em `cristais_universais.json`, enquanto o `CristalizadorMolecular` usa SQLite. A integração deve começar por contratos/proveniência entre esses três componentes, não por mais testes isolados.
+
 ## Frente D — desempenho e eficiência
 
 Só iniciar benchmarks comparativos depois de os caminhos funcionais estarem aprovados.
@@ -125,6 +129,9 @@ Usar os mesmos dados e ambiente em todas as comparações. Guardar mediana, disp
 | G5 — ambiente real | GUI, distribuição e runtimes testados no computador de destino com autorização e logs. |
 
 Uma falha bloqueia o gate dependente. Não reduzir cobertura para produzir um resultado verde.
+
+### B3. Avisos do compilador
+O CI atual conclui com sucesso, mas registra avisos de código não utilizado em `rust_core/src/energia.rs` e no campo `ModeloLinear.w`. Na etapa de higiene, decidir se esses itens fazem parte de uma interface futura ou se são código morto; não silenciar warnings sem justificativa.
 
 ## Fora do escopo desta revisão
 
