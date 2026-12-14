@@ -1,114 +1,113 @@
 # Estado atual do NanoMol
 
 **Atualização:** 14/12/2026  
-**Base de desenvolvimento:** alpha28 + revisão de auditoria R4  
-**Situação:** fundação em estabilização; etapa 4E suspensa.
+**Base preservada:** alpha28 + revisão de auditoria R4  
+**Próxima etapa:** R5 — consolidação, integração comprovável e validação nativa  
+**Situação:** desenvolvimento em andamento; não é uma release homologada.
 
-Este documento é o resumo técnico para continuidade do desenvolvimento. Os resultados atribuídos à auditoria R4 são registros daquela auditoria, não uma nova execução realizada nesta atualização.
+Este documento separa resultados históricos da R4 dos testes executados novamente em 14/12/2026. Um teste aprovado em uma execução específica não comprova automaticamente integração completa nem segurança em todos os ambientes.
 
-## 1. Base preservada
+## 1. Base e proveniência
 
 | Item | Identificação |
 |---|---|
 | Pacote original | `nanomol-v0.6.0-alpha28.zip` |
 | SHA-256 do original | `6e7de9f8a90de5012e73174f1104200af21f140194dbec99a494a7efd48a6410` |
-| Patch-base R3 | `2f59f9bd2cb24e36f3d0698502023f5ab652a40596ad6d211d97145b5ba592f6` |
+| Pacote completo R4 | `NanoMol_alpha28_auditoria_fundacao_R4.zip` |
+| SHA-256 do pacote R4 | `c597966d709cc9de930ea9f823a2d2ee5b0dfd932e84a69a6fa7a379cd8f6c00` |
 | Patch R4 | `98a8354fe6ca2d83cb796565bea7b3839bb7172cfa0430553e43ec3a02e3381b` |
-| Pacote completo R4 | `c597966d709cc9de930ea9f823a2d2ee5b0dfd932e84a69a6fa7a379cd8f6c00` |
 
-R4 é uma revisão corretiva e de auditoria, não uma nova versão do produto. Os identificadores internos de versão foram preservados. O pacote original e as revisões arquivadas não devem ser sobrescritos.
+O pacote R4 foi recuperado do acervo e seu SHA-256 foi conferido nesta retomada. A extração de validação foi feita com `unzip`, preservando os modos Unix registrados no arquivo. A extração por `zipfile.extractall` não preservou o bit executável no ambiente de teste e provocou um falso negativo em um teste de permissão; após extração que preserva os modos, o teste passou. O arquivo original permanece intocado.
 
-## 2. Resultados registrados na auditoria
+R4 é revisão de auditoria/correção, não versão estável do produto. Não iniciar uma reescrita nem sobrescrever a alpha28 original.
 
-| Grupo | Resultado documentado |
-|---|---:|
-| Módulos com testes | 201 |
-| Casos descobertos | 1.508 |
-| Aprovados | **1.479** |
-| Skips explícitos | 29 |
-| Falhas / erros / timeouts | **0 / 0 / 0** |
-| Lotes concluídos | 16/16 |
-| Bateria TAR / SSE-HTTP / runners | **25/25** |
+## 2. Auditoria da situação real do código
 
-Os 29 skips têm motivos explícitos, incluindo ausência de PyQt5/ambiente gráfico, biblioteca Rust compilada e fixtures opcionais. Skip não significa aprovação.
-
-### Correções consolidadas na R4
-
-- Extração TAR com validação de caminho e fallback conservador.
-- Limpeza de conteúdo parcial antes de tentar fallback após falha do TAR do sistema.
-- Política equivalente de extração para runners portáteis.
-- Revalidação SSE/HTTP, incluindo Unicode, `Last-Event-ID`, replay, ordenação e coalescing.
-- Remoção de dois caminhos de limpeza silenciosa no executor, substituídos por avisos.
-- Restauração e conferência dos modos Unix dos 365 arquivos da base original.
-
-## 3. Pendências e limites conhecidos
-
-| Área | Situação | Próxima prova necessária |
-|---|---|---|
-| Sandbox | **Pendente** | Medir separadamente inicialização e execução; validar memória/timeout em ambientes-alvo; distinguir contenção por processo de isolamento do sistema operacional. |
-| Validação eletrônica | **Pendente** | Rejeitar subníveis duplicados e orbitais magnéticos duplicados/ausentes; definir o escopo de estados aceitos. |
-| Rust nativo | **Não validado** | Compilar com toolchain reproduzível, executar `cargo test`, gerar biblioteca release e executar integração Python/`ctypes`. |
-| Integração cognitiva | **Não concluída** | Testar fluxo ponta a ponta entre indução empírica, Tríade, Livro de Fatos, cristais, diagnóstico e reparação. |
-| Desempenho global | **Sem baseline** | Registrar CPU, RAM, latência, I/O, serialização e custo entre módulos com carga e ambiente fixos. |
-| GUI e ambiente real | **Parcial / pendente** | Testes Qt em ambiente gráfico e validação final no computador de uso real. |
-| Higiene SQLite | **Dívida conhecida** | Investigar os ResourceWarnings registrados e testar ciclo de vida das conexões. |
+A revisão direta dos fontes R4 mostrou que dois itens descritos como pendências em relatórios anteriores já possuem implementação no código:
 
 ### Sandbox
 
-A auditoria anterior reproduziu falhas com a política padrão de 2 s e 128 MiB, inclusive em uma função trivial. Uma simulação temporária, em cópia isolada e com limites maiores, passou nos testes específicos, mas isso não define uma configuração universal nem constitui correção homologada.
+A política atual em `atomic_mol_core/sandbox_os.py` separa:
+- inicialização do worker: `timeout_inicio_s = 5.0`;
+- execução solicitada: `timeout_s = 2.0`;
+- memória virtual: `512 MiB`;
+- CPU: `10 s`;
+- arquivos abertos: `64`;
+- arquivo/core dump: limite zero por padrão.
 
-Subprocesso com limites de recursos não equivale a isolamento completo do sistema operacional. O backend padrão não deve ser anunciado como sandbox forte para código hostil.
+O backend padrão é explicitamente **subprocesso com RLIMIT, sem isolamento do sistema operacional**. O campo `isolado_os` inicia como falso. O backend `linux_estrito` adiciona namespaces, chroot, tmpfs e seccomp, permanece experimental e deve falhar fechado. Portanto, o defeito histórico de orçamento de inicialização não deve continuar descrito como se os defaults antigos de 128 MiB/2 s ainda fossem o código atual. A pendência agora é validar portabilidade, limites e a fronteira de segurança em ambientes-alvo, com revisão independente do backend estrito.
 
-### GitHub Actions
+### Validação eletrônica
 
-Os dois workflows Rust/Python existentes são muito semelhantes e atualmente filtram `push` e `pull_request` para a branch `laboratorio/organizacao-inicial`. Isso não cobre automaticamente a integração em `main`. Ainda é necessário consolidar a finalidade dos workflows, corrigir os gatilhos e verificar uma execução real associada ao commit correto.
+`validar_configuracao()` já rejeita subníveis duplicados, orbitais magnéticos duplicados ou ausentes, estados quânticos repetidos, violações de Pauli/Hund e ocupações incompatíveis com o estado fundamental aproximado aceito pelo MVP. Há testes explícitos para esses casos. O trabalho restante é ampliar a revisão de domínio científico e documentar precisamente o escopo, não reimplementar uma correção que já está presente.
 
-## 4. Plano de desenvolvimento
+Essas constatações corrigem a descrição do estado do código; não apagam os limites dos relatórios históricos nem equivalem a uma homologação completa.
 
-### Correção
+## 3. Testes executados nesta retomada
 
-1. Fechar o contrato do sandbox e separar orçamento de inicialização do orçamento da tarefa.
-2. Revisar validação estrutural de configurações eletrônicas.
-3. Manter TAR, SSE/HTTP, persistência e rastreabilidade cobertos por regressões.
-4. Corrigir os gatilhos dos workflows e verificar execuções reais.
+Ambiente: Linux x86_64, Python 3.13.5. Rust/Cargo não estão disponíveis neste ambiente.
 
-### Ampliação
+| Grupo | Resultado observado | Interpretação |
+|---|---:|---|
+| Downloader, sandbox padrão, estrutura eletrônica, ponte e SQLite — pytest | **53 aprovados, 4 ignorados, 76 subtestes aprovados** | Os 4 skips são os testes que dependem da biblioteca Rust release compilada. |
+| Transporte HTTP/SSE, runners portáteis e SQLite — unittest | **29 aprovados** | Inclui Unicode/lone surrogates, replay `Last-Event-ID`, coalescing, fallback Qt/HTTP e TAR sem `data_filter`. |
+| Sandbox Linux estrito, capacidades/stub Rust, Rust nativo e estrutura eletrônica | **35 aprovados, 4 ignorados** | Os 4 ignorados exigem a biblioteca Rust nativa compilada. |
+| SQLite/RAG/cristais com `ResourceWarning` tratado como erro | **13 aprovados** | Não reproduziu warning nesses módulos específicos; não elimina a dívida histórica global sem uma execução completa. |
+| Indução, síntese, CLI e integração cognitiva selecionada | **20 testes aprovados antes da interrupção externa** | A execução foi interrompida pelo limite da ferramenta durante o teste seguinte; não é aprovação do módulo inteiro nem do fluxo cognitivo completo. |
+| GUI/bateria de estresse UI | **4 aprovados** | Passaram depois de extrair o ZIP preservando permissões Unix. |
+| Inventário da suíte completa | **201 módulos, 1.508 casos, zero erros de importação** | A suíte completa não foi concluída nesta retomada. Uma tentativa foi interrompida pelo limite externo de execução; não declarar 1.508 casos aprovados. |
 
-1. Mapear contratos e eventos entre os componentes.
-2. Ligar a indução empírica ao ciclo de diagnóstico/reparação.
-3. Definir o papel e a proveniência do Livro de Fatos e dos cristais.
-4. Criar testes de integração com cenários controlados e recuperação após falhas.
+Os resultados acima são execuções novas e limitadas aos grupos indicados. Não devem ser somados como se fossem uma única suíte sem sobreposição.
 
-### Desempenho
+### Resultado histórico R4
 
-1. Criar baseline por módulo e fluxo completo.
-2. Medir tempo frio e aquecido separadamente.
-3. Medir memória, CPU, I/O, serialização e custo da ponte Python/Rust.
-4. Comparar otimizações mantendo equivalência funcional e precisão.
+A auditoria R4 registrou 1.479 aprovados, 29 skips e zero falhas/erros/timeouts em 1.508 casos distribuídos por 16 lotes. A bateria TAR/SSE/runners registrou 25/25. Esses números pertencem à execução histórica documentada em 13/12/2026, não à retomada atual.
 
-## 5. Ambientes de validação
+## 4. Pendências reais
 
-- **Análise do código:** inspeção estática, contratos, hashes, revisão de testes e análise de resultados.
-- **Testes automatizados:** testes, compilação Rust, ABI, integração, regressão e benchmarks controlados.
-- **Computador real:** distribuição Linux, drivers, GPU, GUI, runtimes, Wine/Proton e desempenho no hardware de destino.
+| Área | Situação atual | Próxima prova |
+|---|---|---|
+| Rust nativo / C-ABI | **Não validado** | Executar Cargo, gerar biblioteca release e rodar os testes Python via `ctypes` contra a biblioteca real. |
+| Contrato C-ABI | **Revisão necessária** | Tratar overflow de dimensões, códigos de erro, versão/capacidades da ABI e comprimentos de saída antes de ampliar consumidores. |
+| Workflows | **Não comprovados em main** | Consolidar os dois workflows redundantes e corrigir os gatilhos, depois observar uma execução real. |
+| SQLite | **Dívida de diagnóstico** | Rastrear os ResourceWarnings históricos até seus proprietários e ciclos de vida; os testes selecionados com warnings como erro passaram. |
+| Integração cognitiva | **Parcial** | Demonstrar em cenário controlado o encadeamento indução → Tríade → Livro de Fatos → cristais → síntese/reparação, com proveniência e feedback. |
+| Sandbox | **Implementação atualizada; homologação pendente** | Matriz de inicialização/execução, limites RLIMIT e revisão independente do backend estrito. |
+| Desempenho global | **Sem baseline comparável** | Medir CPU, RAM, latência fria/aquecida, I/O e custo da ponte com carga fixa. |
+| GUI e computador real | **Pendente** | Testar em ambiente gráfico e distribuição-alvo, sem inferir compatibilidade de execução a partir de testes headless. |
 
-A passagem de um ambiente para o outro depende dos gates anteriores. Não instalar dependências nem modificar o sistema do usuário durante as etapas de análise e testes automatizados.
+### Observação sobre SQLite
 
-## 6. Regras de continuidade
+`RAGMolecular` e `CristalizadorMolecular` oferecem `fechar()` e suporte a context manager; os proprietários principais também possuem caminhos explícitos de fechamento. Não adicionar destrutores como correção automática. Primeiro mapear quem cria cada conexão, quem é seu proprietário, quando encerra e quais testes deixam objetos vivos. A meta é fechar o ciclo de vida sem introduzir fechamento prematuro em objetos compartilhados.
 
-- A branch principal permanece preservada.
-- A alpha28 original/R4 é referência de comparação, não alvo de sobrescrita.
-- Mudanças devem ser pequenas, rastreáveis e acompanhadas de testes.
-- Registrar `PASS`, `FAIL`, `SKIP`, `BLOCKED` e `NOT RUN` separadamente.
-- Nenhuma reparação ou mudança no sistema é aplicada sem autorização.
-- A etapa 4E permanece suspensa até os bloqueios aplicáveis serem resolvidos e comprovados.
+## 5. Plano R5 — ordem de trabalho
+
+1. **Evidência e rastreabilidade:** manter a alpha28/R4 imutável, reconciliar relatórios com o código e guardar resultados reproduzíveis.
+2. **Rust nativo e ABI:** validar build/testes reais no CI; revisar contrato e só então alterar a ABI, com testes de compatibilidade.
+3. **SQLite e recursos:** localizar a origem dos warnings e corrigir a propriedade/encerramento das conexões, com regressões.
+4. **Integração cognitiva:** mapear contratos/eventos e testar o ciclo empírico de ponta a ponta, inclusive feedback positivo, negativo e parcial.
+5. **Desempenho:** criar baseline por módulo e fluxo completo; comparar Python/Rust somente com equivalência funcional comprovada.
+6. **Validação ambiental:** GUI, outra distribuição e computador de uso real somente depois dos gates automatizados.
+
+O plano detalhado e os critérios de aceite estão em [Plano R5](planos/PLANO_R5_CONSOLIDACAO.md).
+
+## 6. Regras de avanço
+
+- A branch `main` permanece protegida por revisão; mudanças entram por PR.
+- Alpha28/R4 e seus hashes são referência imutável.
+- Mudanças pequenas, com teste de regressão e evidência associada.
+- Classificar cada caso como `PASS`, `FAIL`, `SKIP`, `BLOCKED` ou `NOT RUN`.
+- Um skip não é aprovação; timeout externo da ferramenta não é falha do produto.
+- Nenhuma instalação, reparação ou alteração do sistema do usuário nas etapas de análise e testes automatizados.
+- A etapa 4E permanece suspensa até os gates aplicáveis serem demonstrados.
+- Não criar alpha29 nem declarar release estável antes da validação dos gates. R5 é uma revisão incremental de consolidação, não uma nova identidade de produto.
 
 ## Referências
 
 - [Auditoria da fundação R4](auditorias/NanoMol/ALPHA28_R4.md)
 - [Auditoria consolidada](auditorias/NanoMol/AUDITORIA_FUNDACAO_ALPHA28_2026-12-13.md)
 - [Plano mestre de testes](auditorias/NanoMol/PLANO_MESTRE_TESTES_ALPHA28.md)
-- [Manifesto SHA-256](auditorias/NanoMol/NanoMol_alpha28_auditoria_fundacao_R4_SHA256SUMS.md)
-- [Validação da integração Rust/Python](../rust_core/INTEGRATION_VALIDATION.md)
+- [Validação nativa Rust/Python](auditorias/NanoMol/RUST_NATIVE_VALIDATION.md)
+- [Manifesto SHA-256 R4](auditorias/NanoMol/NanoMol_alpha28_auditoria_fundacao_R4_SHA256SUMS.md)
 
 Volte à [apresentação do NanoMol](../README.md).
