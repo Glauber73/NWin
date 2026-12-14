@@ -23,11 +23,13 @@
 ### A2. SQLite e ciclo de vida
 - Inventariar cada criação de `RAGMolecular`, `CristalizadorMolecular` e `IndiceSolucoesFTS5`.
 - Identificar proprietário, duração esperada, compartilhamento entre threads e caminho de fechamento.
-- Reproduzir os ResourceWarnings históricos com a suíte completa ou com casos mínimos.
-- Corrigir o proprietário que não encerra, ou o teste que não limpa o recurso; não usar `__del__` como substituto de ownership explícito.
-- Criar testes para fechamento idempotente, uso após fechamento, exceção durante transação e encerramento em shutdown.
+- Reproduzir os ResourceWarnings históricos com a suíte completa ou com casos mínimos. **Concluído em casos mínimos:** `tracemalloc` localizou o cristalizador descartável na síntese AST e os índices SQLite criados sem fechamento.
+- Remover o banco efêmero; encaminhar o cristalizador persistente do bridge para síntese; fechar índices FTS auto-criados e cache RAG no encerramento.
+- Fechar os recursos próprios das fixtures, sem usar `__del__` como substituto de ownership explícito.
+- **Candidata R5:** 23 + 48 testes aprovados com `-W error::ResourceWarning`, total de 71, zero warnings. A execução foi repetida após extrair o ZIP candidato.
+- Ainda falta executar a suíte completa e ampliar a matriz de ambientes.
 
-**Aceite:** nenhum ResourceWarning novo nos grupos cobertos com `-W error::ResourceWarning`; persistência e concorrência continuam aprovadas.
+**Aceite parcial:** ownership explícito e 71 testes focados sem warnings. Aceite global depende da suíte completa e da validação adicional.
 
 ### A3. Sandbox
 - Preservar a separação entre `timeout_inicio_s` e `timeout_s`.
@@ -144,7 +146,7 @@ O CI atual conclui com sucesso, mas registra avisos de código não utilizado em
 
 ## Primeira execução de trabalho
 
-1. Corrigir os documentos que ainda descrevem como pendentes implementações já presentes em R3/R4.
-2. Consolidar o CI Rust e obter uma execução real em PR.
-3. Rastrear a origem dos ResourceWarnings.
-4. Especificar o contrato de eventos do ciclo cognitivo antes de alterar módulos.
+1. Corrigir os documentos que ainda descrevem como pendentes implementações já presentes em R3/R4. **Concluído no PR #4.**
+2. Consolidar o CI Rust e obter uma execução real em PR. **Concluído no PR #4: 5 testes Rust + 4 testes ctypes passaram.**
+3. Rastrear a origem dos ResourceWarnings. **Causa localizada e correção preparada na candidata R5; 71 testes focados sem warnings.**
+4. Especificar o contrato de eventos do ciclo cognitivo antes de alterar módulos. **Próxima frente de código.**
