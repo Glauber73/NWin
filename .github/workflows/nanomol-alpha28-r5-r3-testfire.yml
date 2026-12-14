@@ -39,8 +39,8 @@ jobs:
       PYTHONUNBUFFERED: "1"
       PYTHONDONTWRITEBYTECODE: "1"
       QT_QPA_PLATFORM: offscreen
-      HOME: ${{ runner.temp }}/nanomol-home
-      NANOCORE_HOME: ${{ runner.temp }}/nanomol-data
+      HOME: /tmp/nanomol-home
+      NANOCORE_HOME: /tmp/nanomol-data
       SUITE: ${{ inputs.suite || 'smoke' }}
       QT_BACKEND: ${{ inputs.qt_backend || 'none' }}
     steps:
