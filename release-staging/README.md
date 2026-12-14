@@ -16,4 +16,4 @@ Após a atualização de arquivos em `release-staging/**` nesta branch, o workfl
 
 A execução manual continua disponível em GitHub Actions, com `source_ref` definido como `release-staging/nanomol-2026-12-14`.
 
-Mantenha esta branch até confirmar os seis assets nas três Releases. O workflow versionado nesta branch é idêntico ao que está em `main`.
+Mantenha esta branch até confirmar os seis assets nas três Releases. Workflow corrigido e mantido também nesta branch para garantir que o evento de publicação esteja disponível no staging.
