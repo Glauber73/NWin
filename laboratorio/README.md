@@ -6,10 +6,14 @@ Não é preciso ler tudo para começar. A página principal apresenta o projeto;
 
 ## Por onde começar
 
-1. [Estado atual](ESTADO-ATUAL.md) — situação da versão em desenvolvimento, o que já foi verificado e o que ainda falta.
-2. [Plano de testes da alpha28](auditorias/NanoMol/PLANO_MESTRE_TESTES_ALPHA28.md) — como a base é validada.
-3. [Auditoria R4](auditorias/NanoMol/ALPHA28_R4.md) — alterações, resultados e limitações da revisão.
-4. [Manifesto de integridade](auditorias/NanoMol/NanoMol_alpha28_auditoria_fundacao_R4_SHA256SUMS.md) — identificação dos arquivos por hash.
+1. [Estado atual](ESTADO-ATUAL.md) — situação da base, resultados recentes e pendências reais.
+2. [Plano R5](planos/PLANO_R5_CONSOLIDACAO.md) — próxima etapa de correção, integração, validação nativa e desempenho.
+3. [Correção SQLite R5](auditorias/NanoMol/ALPHA28_R5_SQLITE_CICLO_VIDA.md) — causa do vazamento, correção de persistência e 71 testes focados.
+4. [Análise do Livro de Fatos](auditorias/NanoMol/ALPHA28_R5_LIVRO_DE_FATOS.md) — estado real da integração e contrato proposto.
+
+5. [Plano de testes da alpha28](auditorias/NanoMol/PLANO_MESTRE_TESTES_ALPHA28.md) — como a base é validada.
+6. [Auditoria R4](auditorias/NanoMol/ALPHA28_R4.md) — alterações, resultados e limitações da revisão.
+7. [Manifesto de integridade](auditorias/NanoMol/NanoMol_alpha28_auditoria_fundacao_R4_SHA256SUMS.md) — identificação dos arquivos por hash.
 
 ## Organização dos arquivos
 
@@ -18,6 +22,7 @@ Não é preciso ler tudo para começar. A página principal apresenta o projeto;
 | `auditorias/` | Relatórios de análise e validação, organizados por projeto e versão. |
 | `decisoes/` | Decisões técnicas e justificativas. |
 | `experimentos/` | Testes controlados, hipóteses e medições. |
+| `planos/` | Planos de desenvolvimento e critérios de avanço. |
 | `registros/` | Histórico de atividades, ocorrências e marcos. |
 | `modelos/` | Modelos para relatórios e registros. |
 | `snapshots/` | Cópias identificadas de componentes preservados. |

@@ -1,23 +1,25 @@
-name: NanoMol Rust native core
+name: NanoMol Rust native validation
 
 on:
   push:
-    branches:
-      - laboratorio/organizacao-inicial
+    branches: [main]
   pull_request:
-    branches:
-      - laboratorio/organizacao-inicial
+    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: nanomol-rust-native-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   rust-native:
     name: Rust ABI and Python ctypes integration
     runs-on: ubuntu-24.04
     steps:
-      - name: Checkout laboratory branch
+      - name: Checkout source
         uses: actions/checkout@v4
 
       - name: Install stable Rust
@@ -49,6 +51,4 @@ jobs:
       - name: Run real ctypes integration tests
         env:
           PYTHONPATH: .
-        run: |
-          test -s rust_core/target/release/libnanocore_triade_rs.so
-          python3 -m unittest discover -s tests -p 'test_ponte_rust_native_compiled.py' -v
+        run: python3 -m unittest tests.test_ponte_rust_native_compiled -v
