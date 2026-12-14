@@ -73,12 +73,16 @@ Antes de mudar:
 ### C1. Estado encontrado na inspeção
 A leitura estática encontrou dois caminhos de aprendizagem que ainda não formam um único circuito:
 
+- `LivroDeFatos` é um modelo de domínio em memória, com snapshot/restore, sem repositório durável.
+- `Molecula` possui escalonador de eventos e orbital compartilhado, mas recebe o Livro externamente; não há instanciação do Livro no runtime de produção.
+- Os testes de fundamentos, pulso e rollback passaram (39 testes com warnings como erro), porém exercitam o contrato isolado.
+
 - `nanocore/gui_bridge.py` coleta o resultado real de uma execução e, para mutações `causal_universal`, chama `registrar_resultado_cristal()`;
 - `registrar_resultado_cristal()` grava regras no arquivo `cristais_universais.json`;
 - `CristalizadorMolecular` guarda moléculas/cristais em SQLite;
 - `LivroDeFatos` é definido e testado, e `PulsoOrbital` consome a interface do Livro, mas a busca estática não encontrou `LivroDeFatos()` instanciado no runtime de produção.
 
-Não presumir que o registro JSON, o cristal SQLite e o Livro de Fatos já compartilham identidade, proveniência ou eventos. Essa ligação precisa ser projetada e demonstrada.
+Não presumir que o registro JSON, o cristal SQLite e o Livro de Fatos já compartilham identidade, proveniência ou eventos. Essa ligação precisa ser projetada e demonstrada. Ver [análise R5 do Livro de Fatos](../auditorias/NanoMol/ALPHA28_R5_LIVRO_DE_FATOS.md).
 
 ### C2. Mapear o caminho alvo
 Desenhar o fluxo de dados e eventos entre:
@@ -98,7 +102,7 @@ Construir fixtures em diretórios temporários com:
 - caso de falha: etapa intermediária falha e o ciclo preserva estado consistente;
 - reinício: persistência recupera fatos/cristais e mantém a proveniência.
 
-**Aceite:** pelo menos um teste ponta a ponta demonstra o encadeamento completo, e os cenários negativos impedem aprendizado indevido. Testes unitários dos componentes não substituem esse gate.
+**Aceite:** pelo menos um teste ponta a ponta demonstra o encadeamento completo, e os cenários negativos impedem aprendizado indevido. Testes unitários dos componentes não substituem esse gate. O Livro/Pulso tem 39 testes isolados aprovados, mas ainda não possui persistência nem ligação no runtime principal.
 
 ### Pendência de integração confirmada
 A inspeção não encontrou `LivroDeFatos()` instanciado no runtime de produção. O fluxo empírico do `gui_bridge` registra determinados resultados em `cristais_universais.json`, enquanto o `CristalizadorMolecular` usa SQLite. A integração deve começar por contratos/proveniência entre esses três componentes, não por mais testes isolados.
