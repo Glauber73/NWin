@@ -45,7 +45,7 @@ Essas constatações corrigem a descrição do estado do código; não apagam os
 
 ## 3. Testes executados nesta retomada
 
-Ambiente: Linux x86_64, Python 3.13.5. Rust/Cargo não estão disponíveis neste ambiente.
+Ambiente local de análise: Linux x86_64, Python 3.13.5; Rust/Cargo não estão disponíveis localmente. CI: Ubuntu 24.04.5, Rust/Cargo 1.100.1 e Python 3.12.3.
 
 | Grupo | Resultado observado | Interpretação |
 |---|---:|---|
@@ -57,6 +57,8 @@ Ambiente: Linux x86_64, Python 3.13.5. Rust/Cargo não estão disponíveis neste
 | GUI/bateria de estresse UI | **4 aprovados** | Passaram depois de extrair o ZIP preservando permissões Unix. |
 | Inventário da suíte completa | **201 módulos, 1.508 casos, zero erros de importação** | A suíte completa não foi concluída nesta retomada. Uma tentativa foi interrompida pelo limite externo de execução; não declarar 1.508 casos aprovados. |
 
+**Validação nativa via GitHub Actions:** o workflow consolidado executou com sucesso no PR #4 (execução [49209316920](https://github.com/Glauber73/NWin/actions/runs/49209316920)). Foram aprovados 5 testes Rust do contrato ABI, compilada a biblioteca release, verificados os quatro símbolos exportados, conferido o SHA-256 da ponte restaurada e aprovados 4 testes Python/ctypes contra a biblioteca real. Isso valida o contrato atual nesse runner Linux; não resolve os riscos de desenho da ABI nem substitui validação em outras distribuições/arquiteturas.
+
 Os resultados acima são execuções novas e limitadas aos grupos indicados. Não devem ser somados como se fossem uma única suíte sem sobreposição.
 
 ### Resultado histórico R4
@@ -67,9 +69,9 @@ A auditoria R4 registrou 1.479 aprovados, 29 skips e zero falhas/erros/timeouts 
 
 | Área | Situação atual | Próxima prova |
 |---|---|---|
-| Rust nativo / C-ABI | **Não validado** | Executar Cargo, gerar biblioteca release e rodar os testes Python via `ctypes` contra a biblioteca real. |
+| Rust nativo / C-ABI | **Validado no CI para o contrato atual** | Preservar o teste em PR/main e ampliar os testes de fronteira antes de alterar a ABI. |
 | Contrato C-ABI | **Revisão necessária** | Tratar overflow de dimensões, códigos de erro, versão/capacidades da ABI e comprimentos de saída antes de ampliar consumidores. |
-| Workflows | **Não comprovados em main** | Consolidar os dois workflows redundantes e corrigir os gatilhos, depois observar uma execução real. |
+| Workflows | **Consolidados; CI executado com sucesso** | Manter o gatilho em PR/main e monitorar futuras regressões. |
 | SQLite | **Dívida de diagnóstico** | Rastrear os ResourceWarnings históricos até seus proprietários e ciclos de vida; os testes selecionados com warnings como erro passaram. |
 | Integração cognitiva | **Parcial; componentes ainda separados** | Demonstrar em cenário controlado o encadeamento indução → Tríade → Livro de Fatos → cristais → síntese/reparação, com proveniência e feedback. |
 | Sandbox | **Implementação atualizada; homologação pendente** | Matriz de inicialização/execução, limites RLIMIT e revisão independente do backend estrito. |
