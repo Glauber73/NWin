@@ -15,6 +15,11 @@ Não é preciso ler tudo para começar. A página principal apresenta o projeto;
 6. [Auditoria R4](auditorias/NanoMol/ALPHA28_R4.md) — alterações, resultados e limitações da revisão.
 7. [Manifesto de integridade](auditorias/NanoMol/NanoMol_alpha28_auditoria_fundacao_R4_SHA256SUMS.md) — identificação dos arquivos por hash.
 
+## Nova auditoria: arquitetura molecular e pesquisa
+
+- [Auditoria arquitetural e cognitiva da alpha28](auditorias/NanoMol/ALPHA28_AUDITORIA_ARQUITETURA_MOLECULAR_E_COGNITIVA.md) — inventário dos sistemas atômicos/moleculares, aprendizagem, Livro de Fatos, cristais, limites das analogias físico-químicas e arquitetura integrada proposta.
+- [Plano de desenvolvimento e pesquisa da arquitetura molecular](planos/PLANO_DESENVOLVIMENTO_E_PESQUISA_ARQUITETURA_MOLECULAR.md) — frentes de correção, integração, ciclo cognitivo, pesquisa científica, experimentos, fases e critérios de avanço.
+
 ## Organização dos arquivos
 
 | Pasta | Conteúdo |
