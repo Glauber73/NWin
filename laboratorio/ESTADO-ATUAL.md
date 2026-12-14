@@ -59,6 +59,8 @@ Ambiente local de análise: Linux x86_64, Python 3.13.5; Rust/Cargo não estão 
 
 **Validação nativa via GitHub Actions:** o workflow consolidado executou com sucesso no PR #4 (execução [49209316920](https://github.com/Glauber73/NWin/actions/runs/49209316920)). Foram aprovados 5 testes Rust do contrato ABI, compilada a biblioteca release, verificados os quatro símbolos exportados, conferido o SHA-256 da ponte restaurada e aprovados 4 testes Python/ctypes contra a biblioteca real. Isso valida o contrato atual nesse runner Linux; não resolve os riscos de desenho da ABI nem substitui validação em outras distribuições/arquiteturas.
 
+**Revalidação do pacote candidato R5:** foi preparado o arquivo `NanoMol_alpha28_auditoria_fundacao_R5_candidate.zip`, SHA-256 `57765c70aea58bc92db44e11c81cfeaaf93b702b83ee5eff0cb2e6bd2e68b2b4`. Após extrair esse próprio ZIP, foram executados dois grupos independentes com `-W error::ResourceWarning`: 23 testes de radicais/RAG/bridge/conversa e 48 testes de transporte, runners, SQLite concorrente, indução, síntese, CLI e lacunas — **71 aprovados, zero falhas e zero ResourceWarnings**. O relatório e os hashes dos arquivos alterados estão dentro do pacote. É uma candidata R5, não uma release pública nem uma alpha29.
+
 Os resultados acima são execuções novas e limitadas aos grupos indicados. Não devem ser somados como se fossem uma única suíte sem sobreposição.
 
 ### Resultado histórico R4
@@ -72,7 +74,7 @@ A auditoria R4 registrou 1.479 aprovados, 29 skips e zero falhas/erros/timeouts 
 | Rust nativo / C-ABI | **Validado no CI para o contrato atual** | Preservar o teste em PR/main e ampliar os testes de fronteira antes de alterar a ABI. |
 | Contrato C-ABI | **Revisão necessária** | Tratar overflow de dimensões, códigos de erro, versão/capacidades da ABI e comprimentos de saída antes de ampliar consumidores. |
 | Workflows | **Consolidados; CI executado com sucesso** | Manter o gatilho em PR/main e monitorar futuras regressões. |
-| SQLite | **Dívida de diagnóstico** | Rastrear os ResourceWarnings históricos até seus proprietários e ciclos de vida; os testes selecionados com warnings como erro passaram. |
+| SQLite | **Correção candidata aplicada e 71 testes limpos** | Expandir a cobertura e executar a suíte completa; confirmar o comportamento em mais ambientes. |
 | Integração cognitiva | **Parcial; componentes ainda separados** | Demonstrar em cenário controlado o encadeamento indução → Tríade → Livro de Fatos → cristais → síntese/reparação, com proveniência e feedback. |
 | Sandbox | **Implementação atualizada; homologação pendente** | Matriz de inicialização/execução, limites RLIMIT e revisão independente do backend estrito. |
 | Desempenho global | **Sem baseline comparável** | Medir CPU, RAM, latência fria/aquecida, I/O e custo da ponte com carga fixa. |
@@ -83,6 +85,12 @@ A auditoria R4 registrou 1.479 aprovados, 29 skips e zero falhas/erros/timeouts 
 A inspeção estática encontrou caminhos parciais, mas não um circuito unificado: `nanocore/gui_bridge.py` coleta resultado real da execução, chama telemetria e, em uma ramificação de mutação `causal_universal`, registra sucesso/falha por `registrar_resultado_cristal()`. Essa função persiste regras em `cristais_universais.json`. Já `CristalizadorMolecular` mantém cristais em SQLite. São mecanismos distintos; não há evidência de que o registro JSON atual alimente automaticamente o cristalizador SQLite.
 
 Também não foi encontrada instanciação de `LivroDeFatos()` no código de produção (`nanocore/` e `atomic_mol_core/`); as instanciações localizadas estão nos testes. `PulsoOrbital` recebe um Livro de Fatos como dependência, mas isso não comprova que o runtime principal o crie ou o conecte ao fluxo empírico. Portanto, a ligação indução → Tríade → Livro → cristais → reparação ainda precisa ser implementada e testada como integração, não apenas documentada.
+
+### Correção de ciclo de vida SQLite na candidata R5
+
+A investigação com `tracemalloc` localizou um vazamento real em `nanocore/atomo_codigo.py`: a síntese criava `CristalizadorMolecular(":memory:`), gravava um radical e descartava o banco junto com a conexão. O radical não era reutilizável e a conexão emitia `ResourceWarning`. A candidata R5 remove o banco efêmero e encaminha o cristalizador persistente do bridge apenas para intenções de programação. Também fecha o FTS5 criado automaticamente pelo Mini-Gemini, mantém índices do chamador sob responsabilidade do chamador e fecha o cache técnico RAG no encerramento. As fixtures de testes agora fecham seus próprios recursos.
+
+O teste de síntese via bridge confirma que um radical aprovado é persistido no banco pertencente ao bridge. A correção ainda precisa da suíte completa e validação em outros ambientes antes de promoção.
 
 ### Observação sobre SQLite
 
@@ -116,6 +124,7 @@ O plano detalhado e os critérios de aceite estão em [Plano R5](planos/PLANO_R5
 - [Auditoria consolidada](auditorias/NanoMol/AUDITORIA_FUNDACAO_ALPHA28_2026-12-13.md)
 - [Plano mestre de testes](auditorias/NanoMol/PLANO_MESTRE_TESTES_ALPHA28.md)
 - [Validação nativa Rust/Python](auditorias/NanoMol/RUST_NATIVE_VALIDATION.md)
+- [Correção SQLite e evidências R5](auditorias/NanoMol/ALPHA28_R5_SQLITE_CICLO_VIDA.md)
 - [Manifesto SHA-256 R4](auditorias/NanoMol/NanoMol_alpha28_auditoria_fundacao_R4_SHA256SUMS.md)
 
 Volte à [apresentação do NanoMol](../README.md).
