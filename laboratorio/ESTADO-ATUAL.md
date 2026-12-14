@@ -90,7 +90,7 @@ Também não foi encontrada instanciação de `LivroDeFatos()` no código de pro
 
 ### Correção de ciclo de vida SQLite na candidata R5
 
-A investigação com `tracemalloc` localizou um vazamento real em `nanocore/atomo_codigo.py`: a síntese criava `CristalizadorMolecular(":memory:`), gravava um radical e descartava o banco junto com a conexão. O radical não era reutilizável e a conexão emitia `ResourceWarning`. A candidata R5 remove o banco efêmero e encaminha o cristalizador persistente do bridge apenas para intenções de programação. Também fecha o FTS5 criado automaticamente pelo Mini-Gemini, mantém índices do chamador sob responsabilidade do chamador e fecha o cache técnico RAG no encerramento. As fixtures de testes agora fecham seus próprios recursos.
+A investigação com `tracemalloc` localizou um vazamento real em `nanocore/atomo_codigo.py`: a síntese criava `CristalizadorMolecular(":memory:")`), gravava um radical e descartava o banco junto com a conexão. O radical não era reutilizável e a conexão emitia `ResourceWarning`. A candidata R5 remove o banco efêmero e encaminha o cristalizador persistente do bridge apenas para intenções de programação. Também fecha o FTS5 criado automaticamente pelo Mini-Gemini, mantém índices do chamador sob responsabilidade do chamador e fecha o cache técnico RAG no encerramento. As fixtures de testes agora fecham seus próprios recursos.
 
 O teste de síntese via bridge confirma que um radical aprovado é persistido no banco pertencente ao bridge. A correção ainda precisa da suíte completa e validação em outros ambientes antes de promoção.
 
