@@ -94,7 +94,7 @@ jobs:
           set -euo pipefail
           base="release-staging/NanoMol-0.6.0-alpha28-R5-R1-candidate.zip"
           test -s "$base"
-          sha256sum --check release-staging/NanoMol-0.6.0-alpha28-R5-R1-candidate.zip.sha256
+          (cd release-staging && sha256sum --check NanoMol-0.6.0-alpha28-R5-R1-candidate.zip.sha256)
           mkdir -p "$RUNNER_TEMP/nanomol-unpacked"
           unzip -q "$base" -d "$RUNNER_TEMP/nanomol-unpacked"
           project_root="$(find "$RUNNER_TEMP/nanomol-unpacked" -mindepth 2 -maxdepth 4 -type f -name VERSION -printf '%h\n' | head -1)"
