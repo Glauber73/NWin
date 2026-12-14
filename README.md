@@ -4,9 +4,6 @@
   <strong>Uma plataforma modular para análise, compreensão e evolução de sistemas digitais.</strong>
 </p>
 
-<p align="center">
-  <img src="nanocore/data/icone_ui.png" alt="Símbolo original do projeto NanoMol" width="112">
-</p>
 
 ## O que é o NanoMol?
 
