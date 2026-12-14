@@ -71,6 +71,10 @@ O **lançador**, porém, terá um critério mais restrito: somente versões est�
 
 Consulte [Versões](VERSOES.md) para conhecer a regra completa.
 
+## Candidata de desenvolvimento atual
+
+A revisão experimental **0.6.0-alpha28 R5/R1** foi preparada como candidata de pré-lançamento. Ela integra feedback empírico, persistência do Livro de Fatos e cristais causais, com 180 testes selecionados aprovados e um ignorado. A suíte integral e a validação em computador de destino permanecem pendentes. Consulte o [registro R5/R1](laboratorio/auditorias/NanoMol/ALPHA28_R5_R1.md) e o [histórico de versões](VERSOES.md).
+
 ## Estado do desenvolvimento
 
 A base atual de desenvolvimento é a **alpha28**, preservada com suas revisões de auditoria. Ela ainda não é uma versão estável para lançamento.

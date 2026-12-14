@@ -31,9 +31,9 @@ Alpha, beta, RC, snapshots e revisões de auditoria permanecem acessíveis no hi
 
 | Versão / identificação | Data | Estágio | Download / notas |
 |---|---|---|---|
-| Nenhuma Release publicada neste repositório até o momento. | — | Preparação da distribuição | A alpha28 continua sendo a base de desenvolvimento; seus artefatos estão catalogados, mas ainda não foram anexados a uma Release pública. |
+| `0.6.0-alpha28` — revisão `R5/R1` | 14/12/2026 | **Candidata experimental preparada; Release ainda não publicada** | Pacote de 1.777.936 bytes, SHA-256 `3aeb66e89212f7cee7aec7a512d3f9f7ab337a390ec180b9aaf942ebb2270ff0`; 180 testes selecionados aprovados, 1 ignorado. Registro: [ALPHA28_R5_R1.md](laboratorio/auditorias/NanoMol/ALPHA28_R5_R1.md). O ZIP ainda não foi anexado à página Releases. |
 
-A tabela será atualizada junto com cada publicação. O registro de um artefato no acervo técnico não significa que ele já esteja disponível como download público nem que tenha sido validado.
+A candidata R5/R1 está catalogada e validada nos testes indicados, mas ainda não está disponível como anexo público no GitHub Releases. O registro de um artefato não substitui a publicação nem a homologação.
 
 ## Critérios mínimos de publicação
 
