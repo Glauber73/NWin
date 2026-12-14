@@ -1,0 +1,6 @@
+timestamp_utc=20261214T170730Z
+suite=smoke
+qt_backend=none
+python=Python 3.14.4
+platform=Linux glop-desktop-3dac 7.0.0-43-generic #43-Ubuntu SMP PREEMPT_DYNAMIC Fri Oct 23 13:25:25 UTC 2026 x86_64 GNU/Linux
+root=/home/glop/Downloads/NanoMol-0.6.0-alpha28-R5-R4-GUI-Test-Isolation

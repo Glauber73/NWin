@@ -1,0 +1,14 @@
+RELATÓRIO DA BATERIA LOCAL — NanoMol (2026-12-13T13:56:07)
+Raiz: /tmp/nanomol_a24
+Resultado: 5/5 etapas aprovadas
+
+[PASS] Versão e higiene
+  {"version_file": "0.6.0-alpha27", "module_version": "0.6.0-alpha.27", "orig_presente": false}
+[PASS] Auditoria de interfaces
+  {"tempo_s": 0.298, "saida_resumo": "    \"acoes_bridge\": 61,\n    \"acoes_faltando\": [],\n    \"js_sintaxe_ok\": true,\n    \"js_node_usado\": true,\n    \"js_erro\": \"\"\n  },\n  \"gui_classica_ast\": {\n    \"ok\": true,\n    \"classes\": [\n      \"BaixarDxvkThread\",\n      \"BaixarRunnerThread\",\n      \"ChatThread\",\n      \"DeepAnalyzeThread\",\n      \"Estante\",\n      \"FluxoLayout\",\n      \"Janela\",\n      \"MedirTriadeThread\",\n      \"Ritual\",\n      \"RunThread\",\n      \"_Card\",\n      \"_QtStub\",\n      \"_Vazio\"\n    ],\n    \"conexoes_self\": 53,\n    \"metodos_faltando\": []\n  },\n  \"shell_os_ast\": {\n    \"ok\": true,\n    \"classes\": [\n      \"EstadoShellOS\",\n      \"NanoOSShellWindow\"\n    ],\n    \"conexoes_self\": 8,\n    \"metodos_faltando\": []\n  },\n  \"icones\": {\n    \"icone.png\": true,\n    \"icone_gui.png\": true,\n    \"icone_ui.png\": true,\n    \"icone_shell.png\": true\n  }\n}"}
+[PASS] CLI doctor e fluência
+  {"doctor_ok": true, "doctor_s": 0.139, "fluencia_ok": true, "fluencia_s": 0.116}
+[PASS] Decodificador + contorno + cristal
+  {"subsistemas": ["gpu_vulkan", "loader", "sistema_os"], "aplicaveis": 2, "descartados": 4, "mutacao_alterou_plano": true, "cristal_aprendeu": true}
+[PASS] Habilidades da Tríade
+  {"compreensao_ok": true, "sintese_python_ok": true, "idiomas_detectados": ["pt", "en"], "metricas_extraidas": ["12.0s", "2048 MB"]}
