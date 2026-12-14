@@ -1,3 +1,5 @@
+> **Atualização R5/R1 — 14/12/2026:** este resumo mais recente complementa os registros históricos abaixo. A candidata `0.6.0-alpha28 R5/R1` foi montada, extraída e testada: 181 testes selecionados executados, 180 aprovados, 1 ignorado, zero falhas e zero ResourceWarnings. O SHA-256 do pacote é `3aeb66e89212f7cee7aec7a512d3f9f7ab337a390ec180b9aaf942ebb2270ff0`. O relatório atualizado está em [ALPHA28_R5_R1.md](auditorias/NanoMol/ALPHA28_R5_R1.md). A suíte completa de 1.508 casos, o teste de GUI em computador de destino, Wine/Proton real e a integração do pulso orbital continuam pendentes. O texto histórico abaixo deve ser lido considerando essa atualização posterior.
+
 # Estado atual do NanoMol
 
 **Atualização:** 14/12/2026  

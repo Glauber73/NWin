@@ -16,7 +16,9 @@ Leia as notas da publicação antes de escolher um pré-lançamento.
 
 ## Situação atual
 
-Ainda não há uma Release pública com pacote anexado neste repositório. A base alpha28 está preservada e catalogada no acervo técnico, mas catalogação e disponibilidade pública para download são etapas diferentes.
+A candidata experimental **0.6.0-alpha28 R5/R1** foi montada e testada: 180 aprovados, 1 ignorado, zero falhas. O pacote possui 1.777.936 bytes e SHA-256 `3aeb66e89212f7cee7aec7a512d3f9f7ab337a390ec180b9aaf942ebb2270ff0`.
+
+**Atenção:** a GitHub Release ainda não foi criada e o ZIP ainda não foi anexado. O registro técnico e o pacote candidato não equivalem a uma versão pública disponível. Consulte [o relatório de R5/R1](laboratorio/auditorias/NanoMol/ALPHA28_R5_R1.md) antes de usar.
 
 Quando o primeiro pacote for publicado, esta página e o histórico de versões apontarão diretamente para ele. Não será necessário procurar arquivos em diretórios internos do projeto.
 

@@ -20,6 +20,12 @@ Não é preciso ler tudo para começar. A página principal apresenta o projeto;
 - [Auditoria arquitetural e cognitiva da alpha28](auditorias/NanoMol/ALPHA28_AUDITORIA_ARQUITETURA_MOLECULAR_E_COGNITIVA.md) — inventário dos sistemas atômicos/moleculares, aprendizagem, Livro de Fatos, cristais, limites das analogias físico-químicas e arquitetura integrada proposta.
 - [Plano de desenvolvimento e pesquisa da arquitetura molecular](planos/PLANO_DESENVOLVIMENTO_E_PESQUISA_ARQUITETURA_MOLECULAR.md) — frentes de correção, integração, ciclo cognitivo, pesquisa científica, experimentos, fases e critérios de avanço.
 
+## Revisão R5/R1 e protótipos 0.7.x
+
+- [Candidata alpha28 R5/R1](auditorias/NanoMol/ALPHA28_R5_R1.md) — entregas, testes, desempenho, SHA-256 e limitações da candidata.
+- [Catálogo dos protótipos 0.7.x](auditorias/NanoMol/PROTOTIPOS_07X_CATALOGO.md) — identificação separada de alpha2 e alpha3, com hashes e escopo de validação.
+- [Snapshot técnico R5/R1](snapshots/NanoMol-alpha28-R5-R1/README.md) — manifesto do pacote candidato e identidade do artefato.
+
 ## Organização dos arquivos
 
 | Pasta | Conteúdo |
