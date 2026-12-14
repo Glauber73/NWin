@@ -1,0 +1,193 @@
+name: NanoMol alpha28 R5-R3 Teste de Fogo
+
+on:
+  push:
+    branches:
+      - ci/nanomol-alpha28-r5-r3-testfire
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Bateria a executar
+        required: true
+        type: choice
+        default: full
+        options:
+          - smoke
+          - full
+      qt_backend:
+        description: Backend Qt real (quando disponível)
+        required: true
+        type: choice
+        default: none
+        options:
+          - none
+          - pyqt5
+          - pyqt6
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nanomol-alpha28-r5-r3-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  testfire:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      PYTHONUNBUFFERED: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
+      QT_QPA_PLATFORM: offscreen
+      HOME: /tmp/nanomol-home
+      NANOCORE_HOME: /tmp/nanomol-data
+      SUITE: ${{ inputs.suite || 'smoke' }}
+      QT_BACKEND: ${{ inputs.qt_backend || 'none' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Preparar ambiente isolado
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME" "$NANOCORE_HOME" "$RUNNER_TEMP/nanomol-results"
+          mkdir -p "$RUNNER_TEMP/xdg-config" "$RUNNER_TEMP/xdg-cache" "$RUNNER_TEMP/xdg-data"
+          {
+            echo "UTC: $(date -u +%FT%TZ)"
+            echo "Runner: $(uname -a)"
+            echo "CPU: $(grep -m1 'model name' /proc/cpuinfo || true)"
+            echo "Memória: $(grep MemTotal /proc/meminfo || true)"
+            echo "Disco: $(df -h "$RUNNER_TEMP" | tail -1)"
+          } | tee "$RUNNER_TEMP/nanomol-results/runner.txt"
+
+      - name: Preparar Python e ferramentas
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Instalar dependências de teste
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y build-essential nodejs xz-utils patch
+          python -m pip install --upgrade pip
+          python -m pip install pytest==9.0.2 pytest-timeout==2.4.0 psutil
+          case "$QT_BACKEND" in
+            none) ;;
+            pyqt5) python -m pip install PyQt5 ;;
+            pyqt6) python -m pip install PyQt6 ;;
+            *) echo "Backend Qt inválido: $QT_BACKEND" >&2; exit 2 ;;
+          esac
+          {
+            python --version
+            python -m pytest --version
+            node --version
+            gcc --version | head -1
+            python -m pip freeze
+          } > "$RUNNER_TEMP/nanomol-results/toolchain.txt"
+
+      - name: Verificar base e reconstruir pacote R5-R3
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="release-staging/NanoMol-0.6.0-alpha28-R5-R1-candidate.zip"
+          test -s "$base"
+          (cd release-staging && sha256sum --check NanoMol-0.6.0-alpha28-R5-R1-candidate.zip.sha256)
+          mkdir -p "$RUNNER_TEMP/nanomol-unpacked"
+          unzip -q "$base" -d "$RUNNER_TEMP/nanomol-unpacked"
+          project_root="$(find "$RUNNER_TEMP/nanomol-unpacked" -mindepth 2 -maxdepth 4 -type f -name VERSION -printf '%h\n' | head -1)"
+          test -n "$project_root"
+          cat laboratorio/auditorias/NanoMol/patches/r5r3-from-r5r1.patch.xz.b64.part* | base64 --decode | xz --decompress --stdout > "$RUNNER_TEMP/r5r3.patch"
+          patch -d "$project_root" -p1 --batch < "$RUNNER_TEMP/r5r3.patch"
+          test "$(cat "$project_root/VERSION")" = "0.6.0-alpha28"
+          (cd "$project_root" && sha256sum --check evidencias/SHA256SUMS_R5_R3.txt)
+          echo "NANOMOL_PROJECT_ROOT=$project_root" >> "$GITHUB_ENV"
+          echo "Base R5/R1 e reconstrução R5/R3 verificadas." | tee "$RUNNER_TEMP/nanomol-results/source.txt"
+          sha256sum "$RUNNER_TEMP/r5r3.patch" >> "$RUNNER_TEMP/nanomol-results/source.txt"
+
+      - name: Verificações estáticas e inicialização
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$NANOMOL_PROJECT_ROOT"
+          python -m compileall -q -f nanocore nanomol atomic_mol_core
+          bash -n nano-gui.sh nano-ui.sh nano-shell.sh
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("nanocore/ui/nova_interface.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script\b[^>]*>(.*?)</script\s*>", html, flags=re.I | re.S)
+          out = Path("/tmp/nanomol-inline-js")
+          out.mkdir(exist_ok=True)
+          index = 0
+          for script in scripts:
+              if script.strip():
+                  (out / f"script_{index}.js").write_text(script, encoding="utf-8")
+                  index += 1
+          print(f"Scripts inline encontrados: {index}")
+          PY
+          for js in /tmp/nanomol-inline-js/*.js; do node --check "$js"; done
+          ./nano-shell.sh --status --json > "$RUNNER_TEMP/nanomol-results/shell-status.json"
+          python - <<'PY'
+          import json, os
+          p = os.path.join(os.environ["RUNNER_TEMP"], "nanomol-results", "shell-status.json")
+          with open(p, encoding="utf-8") as f:
+              data = json.load(f)
+          print("JSON do Shell válido; campos:", len(data))
+          PY
+
+      - name: Inventário de testes
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$NANOMOL_PROJECT_ROOT"
+          python -m pytest --collect-only -q tests > "$RUNNER_TEMP/nanomol-results/collection.txt"
+          tail -5 "$RUNNER_TEMP/nanomol-results/collection.txt"
+
+      - name: Executar suíte
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$NANOMOL_PROJECT_ROOT"
+          export NANOCORE_QT_API=""
+          case "$QT_BACKEND" in
+            pyqt5) export NANOCORE_QT_API=pyqt5 ;;
+            pyqt6) export NANOCORE_QT_API=pyqt6 ;;
+          esac
+          if [[ "$SUITE" == "smoke" ]]; then
+            tests=(
+              tests/test_nova_interface_web.py
+              tests/test_v090_etapa3_shell.py
+              tests/test_a18_logs_e_paridade_bridge.py
+              tests/test_qt_compat.py
+              tests/test_gui_smoke.py
+              tests/test_gui_layout.py
+              tests/test_a13_perf.py
+              tests/test_a15_bridge_perf.py
+              tests/test_a15_ui_perf.py
+              tests/test_nanomol_v060_eventos_empiricos.py
+              tests/test_nanomol_v060_feedback_runtime.py
+              tests/test_nanomol_v060_livro_sqlite.py
+            )
+          elif [[ "$SUITE" == "full" ]]; then
+            tests=(tests)
+          else
+            echo "Suíte inválida: $SUITE" >&2
+            exit 2
+          fi
+          /usr/bin/time -v -o "$RUNNER_TEMP/nanomol-results/time.txt" \
+            python -m pytest "${tests[@]}" -q -W error::ResourceWarning \
+              --timeout=90 --timeout-method=signal --durations=50 \
+              --junitxml="$RUNNER_TEMP/nanomol-results/junit.xml" \
+              2>&1 | tee "$RUNNER_TEMP/nanomol-results/pytest.log"
+
+      - name: Publicar evidências da execução
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nanomol-alpha28-r5-r3-${{ github.run_id }}-${{ inputs.suite || 'smoke' }}-${{ inputs.qt_backend || 'none' }}
+          path: ${{ runner.temp }}/nanomol-results/
+          if-no-files-found: warn
+          retention-days: 30
