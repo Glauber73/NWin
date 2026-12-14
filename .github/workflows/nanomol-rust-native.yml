@@ -1,0 +1,46 @@
+name: NanoMol Rust native core
+
+on:
+  push:
+    branches:
+      - laboratorio/organizacao-inicial
+    paths:
+      - "rust_core/**"
+      - ".github/workflows/nanomol-rust-native.yml"
+  pull_request:
+    branches:
+      - laboratorio/organizacao-inicial
+    paths:
+      - "rust_core/**"
+      - ".github/workflows/nanomol-rust-native.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rust-native:
+    name: Rust ABI tests and release library
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout laboratory branch
+        uses: actions/checkout@v4
+
+      - name: Install stable Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Record toolchain
+        run: |
+          rustc --version
+          cargo --version
+
+      - name: Run Rust unit and ABI contract tests
+        run: cargo test --offline --manifest-path rust_core/Cargo.toml
+
+      - name: Build release C-ABI library
+        run: cargo build --offline --release --lib --manifest-path rust_core/Cargo.toml
+
+      - name: Verify shared library and exported ABI
+        run: |
+          test -s rust_core/target/release/libnanocore_triade_rs.so
+          nm -D --defined-only rust_core/target/release/libnanocore_triade_rs.so | grep -E 'nanocore_(sgd_fit|sgd_fit_ponderado|born_eval|peso_temporal)'
