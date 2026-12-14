@@ -61,6 +61,8 @@ Ambiente local de análise: Linux x86_64, Python 3.13.5; Rust/Cargo não estão 
 
 **Revalidação do pacote candidato R5:** foi preparado o arquivo `NanoMol_alpha28_auditoria_fundacao_R5_candidate.zip`, SHA-256 `57765c70aea58bc92db44e11c81cfeaaf93b702b83ee5eff0cb2e6bd2e68b2b4`. Após extrair esse próprio ZIP, foram executados dois grupos independentes com `-W error::ResourceWarning`: 23 testes de radicais/RAG/bridge/conversa e 48 testes de transporte, runners, SQLite concorrente, indução, síntese, CLI e lacunas — **71 aprovados, zero falhas e zero ResourceWarnings**. O relatório e os hashes dos arquivos alterados estão dentro do pacote. É uma candidata R5, não uma release pública nem uma alpha29.
 
+**Testes adicionais do Livro de Fatos:** 39 testes passaram em uma terceira execução com `-W error::ResourceWarning`, cobrindo identidade, fontes, refutação, relações, rollback, sinais e pulso. São testes do contrato isolado, não da integração com o runtime. Total desta retomada: **110 testes focados aprovados** em três grupos independentes, sem warnings de recurso. Consulte [análise do Livro de Fatos](auditorias/NanoMol/ALPHA28_R5_LIVRO_DE_FATOS.md).
+
 Os resultados acima são execuções novas e limitadas aos grupos indicados. Não devem ser somados como se fossem uma única suíte sem sobreposição.
 
 ### Resultado histórico R4
@@ -84,7 +86,7 @@ A auditoria R4 registrou 1.479 aprovados, 29 skips e zero falhas/erros/timeouts 
 
 A inspeção estática encontrou caminhos parciais, mas não um circuito unificado: `nanocore/gui_bridge.py` coleta resultado real da execução, chama telemetria e, em uma ramificação de mutação `causal_universal`, registra sucesso/falha por `registrar_resultado_cristal()`. Essa função persiste regras em `cristais_universais.json`. Já `CristalizadorMolecular` mantém cristais em SQLite. São mecanismos distintos; não há evidência de que o registro JSON atual alimente automaticamente o cristalizador SQLite.
 
-Também não foi encontrada instanciação de `LivroDeFatos()` no código de produção (`nanocore/` e `atomic_mol_core/`); as instanciações localizadas estão nos testes. `PulsoOrbital` recebe um Livro de Fatos como dependência, mas isso não comprova que o runtime principal o crie ou o conecte ao fluxo empírico. Portanto, a ligação indução → Tríade → Livro → cristais → reparação ainda precisa ser implementada e testada como integração, não apenas documentada.
+Também não foi encontrada instanciação de `LivroDeFatos()` no código de produção (`nanocore/` e `atomic_mol_core/`); as instanciações localizadas estão nos testes. O Livro é um modelo em memória: oferece snapshot/restore, mas não persistência durável. `Molecula` mantém o escalonador e o orbital compartilhado, porém recebe o Livro externamente por `pulsar_eventos(livro)`. Portanto, a ligação indução → Tríade → Livro → cristais → reparação ainda precisa ser implementada e testada como integração. Os 39 testes do Livro/Pulso aprovados nesta retomada comprovam seus contratos isolados, não a ligação ao runtime.
 
 ### Correção de ciclo de vida SQLite na candidata R5
 
@@ -125,6 +127,7 @@ O plano detalhado e os critérios de aceite estão em [Plano R5](planos/PLANO_R5
 - [Plano mestre de testes](auditorias/NanoMol/PLANO_MESTRE_TESTES_ALPHA28.md)
 - [Validação nativa Rust/Python](auditorias/NanoMol/RUST_NATIVE_VALIDATION.md)
 - [Correção SQLite e evidências R5](auditorias/NanoMol/ALPHA28_R5_SQLITE_CICLO_VIDA.md)
+- [Análise do Livro de Fatos e integração](auditorias/NanoMol/ALPHA28_R5_LIVRO_DE_FATOS.md)
 - [Manifesto SHA-256 R4](auditorias/NanoMol/NanoMol_alpha28_auditoria_fundacao_R4_SHA256SUMS.md)
 
 Volte à [apresentação do NanoMol](../README.md).
