@@ -1,90 +1,90 @@
-<!--
-NWin is the public research workspace. The active product baseline and its
-validation status are described in laboratorio/ESTADO-ATUAL.md.
--->
-<h1 align="center">NWin</h1>
+<h1 align="center">NanoMol</h1>
 
 <p align="center">
-  <strong>Laboratório de pesquisa, engenharia e desenvolvimento experimental</strong>
+  <strong>Uma plataforma modular para análise, compreensão e evolução de sistemas digitais.</strong>
 </p>
 
-<p align="center">
-  NanoCore · NanoMol · MicroBox / NanoW · NanoOS / miniOS
-</p>
+## O que é o NanoMol?
 
-> **Identidade visual:** o laboratório mantém a marca original do projeto — o N roxo envolvido pelo escudo. Não criar uma identidade alternativa para o NanoCore/NanoMol. O ícone oficial deve ser reutilizado a partir do arquivo original do projeto, sem redesenho ou substituição.
+O **NanoMol** é um projeto de software que reúne ferramentas de análise, raciocínio e aprendizado em uma arquitetura inspirada em sistemas atômicos e moleculares.
+
+A ideia é dividir tarefas complexas em partes menores, permitir que essas partes troquem informações e combinar seus resultados para compreender problemas, propor soluções e registrar o que foi aprendido.
+
+O projeto reúne duas linhas complementares: o **NanoCore**, responsável por analisar programas, ambiente e execução; e os componentes **atômicos e moleculares**, que trabalham com estruturas, relações, conhecimento, diagnóstico e síntese. A alpha28 é a base em que essa integração está sendo desenvolvida.
+
+## Para que serve?
+
+O NanoMol está sendo desenvolvido para pessoas que trabalham com software, sistemas Linux, pesquisa e experimentação computacional. Seu objetivo é ajudar a:
+
+- **Analisar programas:** identificar componentes, dependências, estrutura e requisitos.
+- **Compreender problemas:** relacionar informações e evidências para investigar possíveis causas.
+- **Planejar soluções:** organizar ações e apresentar propostas antes de qualquer alteração.
+- **Aprender com resultados:** registrar experiências, avaliar desfechos e reutilizar conhecimento.
+- **Integrar ferramentas:** conectar módulos Python e Rust em uma estrutura única.
+- **Evoluir com segurança:** testar mudanças, comparar resultados e preservar o histórico.
+
+O foco atual inclui a análise e a execução assistida de programas Windows em Linux, além da evolução dos mecanismos de modelagem, diagnóstico e aprendizado. O projeto ainda está em desenvolvimento; nem todas as funções estão prontas ou validadas em um computador de uso real.
+
+## Como o projeto funciona?
+
+Em termos simples, o fluxo pretendido é:
+
+1. **Observar:** receber um programa, dados ou uma tarefa.
+2. **Analisar:** identificar sua estrutura, necessidades e contexto.
+3. **Relacionar:** cruzar informações entre os módulos.
+4. **Propor:** apresentar um diagnóstico ou uma solução possível.
+5. **Avaliar:** verificar o resultado e registrar o que aconteceu.
+6. **Aprender:** usar evidências anteriores para melhorar análises futuras.
+
+As decisões importantes devem ser rastreáveis. O sistema não deve confundir uma hipótese com um fato nem aplicar mudanças relevantes sem autorização.
+
+## Baixar e acompanhar atualizações
+
+As versões publicadas do NanoMol devem ficar reunidas em um único lugar, com identificação, notas de atualização e arquivos para download.
+
+- **[Abrir downloads e versões](DOWNLOADS.md)** — explica como encontrar o pacote certo.
+- **[Ver todas as publicações no GitHub](https://github.com/Glauber73/NWin/releases)** — página central de versões e arquivos anexos.
+- **[Consultar o histórico de versões](VERSOES.md)** — registro organizado das publicações e seu estado.
+
+Cada atualização distribuível terá sua própria publicação, com número ou identificador de versão, resumo do que mudou e os arquivos correspondentes. Versões experimentais também poderão ser publicadas e baixadas; serão identificadas como pré-lançamentos, sem serem confundidas com versões estáveis.
+
+## Como o projeto está organizado?
+
+A estrutura foi separada para que cada parte tenha uma função clara:
+
+| Área | O que você encontra |
+|---|---|
+| **Código** | Núcleo do NanoMol, ferramentas, interface e módulos de apoio. |
+| **Documentação** | Explicações, orientações de uso e descrição das funções. |
+| **Testes** | Verificações para encontrar erros e evitar regressões. |
+| **Decisões e experimentos** | Motivos das escolhas técnicas e resultados de experiências. |
+| **Histórico** | Registro das mudanças e das versões do projeto. |
+| **Integração nativa** | Componentes Rust e comunicação com Python. |
+
+A documentação técnica detalhada fica separada da apresentação geral. Assim, quem chega agora pode entender a proposta sem precisar conhecer siglas, nomes internos ou etapas anteriores.
+
+## Versões e lançador
+
+Todas as publicações distribuíveis terão uma entrada própria no histórico de versões. Isso inclui versões experimentais, candidatas e estáveis, sempre com seu estado indicado.
+
+O **lançador**, porém, terá um critério mais restrito: somente versões estáveis numeradas no formato **MAJOR.MINOR.PATCH** — por exemplo, `1.0.0` — poderão aparecer como opções normais de uso. Alpha, beta, RC, snapshots e revisões de auditoria podem ser encontrados no histórico e na página de publicações, mas não serão promovidos automaticamente a opções do lançador.
+
+Consulte [Versões](VERSOES.md) para conhecer a regra completa.
+
+## Estado do desenvolvimento
+
+A base atual de desenvolvimento é a **alpha28**, preservada com suas revisões de auditoria. Ela ainda não é uma versão estável para lançamento.
+
+O trabalho está concentrado em três objetivos:
+
+- **Confiabilidade:** corrigir pontos frágeis e fortalecer os testes.
+- **Capacidades:** conectar análise, aprendizado, diagnóstico e reparação.
+- **Eficiência:** medir e reduzir o custo de processamento e comunicação entre módulos.
+
+Para quem deseja acompanhar os detalhes, consulte o [estado técnico atual](laboratorio/ESTADO-ATUAL.md) e o [índice da documentação](laboratorio/README.md).
 
 ---
 
-## Sobre este repositório
-
-**NWin é o espaço público de organização e desenvolvimento dos projetos do laboratório.** Aqui ficam a documentação técnica, auditorias, decisões, experimentos, evidências de teste, snapshots selecionados e referências de versões.
-
-O nome **NWin** identifica o repositório no GitHub; não é o nome do produto principal.
-
-A linha de trabalho em foco é **NanoCore / NanoMol**. A etapa atual concentra-se na estabilização da fundação **alpha28**, na integração controlada dos componentes Python e Rust e na validação dos contratos entre módulos.
-
-Este repositório é um laboratório de engenharia, não uma promessa de compatibilidade ou uma distribuição instalável. Os artefatos catalogados na biblioteca nem sempre estão anexados ao GitHub; a ficha de cada item informa o que foi apenas identificado, inspecionado ou efetivamente testado.
-
-## O que estamos desenvolvendo
-
-O objetivo é construir uma plataforma modular, verificável e eficiente. As decisões de arquitetura devem preservar a continuidade entre os módulos, permitir evolução incremental e produzir evidências que possam ser reproduzidas.
-
-### Frentes de desenvolvimento
-
-| Frente | Foco |
-|---|---|
-| **Correção** | Confiabilidade da execução, sandbox, transporte SSE/HTTP, extração TAR, persistência e rastreabilidade. |
-| **Ampliação** | Integração entre indução empírica, Tríade, Livro de Fatos, cristais e ciclo de diagnóstico/reparação. |
-| **Desempenho** | Medição e redução de CPU, memória, latência, I/O e custo de comunicação entre componentes. |
-
-As frentes são coordenadas: ampliar capacidades não deve introduzir regressões nem aumentar o custo computacional sem benefício demonstrado.
-
-## Estado atual
-
-A referência de trabalho é **NanoMol alpha28 — revisão de auditoria R4**, preservando a versão original e seu histórico.
-
-A auditoria registrada em 13/12/2026 documenta 1.508 casos descobertos: 1.479 aprovados, 29 ignorados explicitamente e nenhuma falha, erro ou timeout naquela execução. Isso não equivale à homologação completa: Rust nativo, GUI em ambiente gráfico, integração cognitiva ponta a ponta, sandbox em condições de destino e desempenho global ainda têm validações pendentes.
-
-A etapa 4E permanece suspensa até que os gates técnicos sejam cumpridos.
-
-➡️ **[Consultar o estado técnico e as próximas etapas](laboratorio/ESTADO-ATUAL.md)**
-
-## Navegação
-
-| Área | Conteúdo |
-|---|---|
-| [Laboratório](laboratorio/README.md) | Visão geral, método de trabalho e índice das áreas. |
-| [Estado atual](laboratorio/ESTADO-ATUAL.md) | Recapitulação da alpha28, resultados registrados, bloqueios e próximos passos. |
-| [Auditorias](laboratorio/auditorias/README.md) | Relatórios técnicos e evidências por versão. |
-| [Decisões](laboratorio/decisoes/README.md) | Decisões arquiteturais e seus motivos. |
-| [Experimentos](laboratorio/experimentos/README.md) | Hipóteses, procedimentos e medições controladas. |
-| [Registros](laboratorio/registros/README.md) | Diário técnico e histórico de eventos. |
-| [Modelos](laboratorio/modelos/) | Modelos para auditorias e fichas de artefatos. |
-| [Biblioteca](biblioteca/INDICE.md) | Catálogo de projetos, pacotes, protótipos e referências. |
-| [Rastreabilidade](VERSOES.md) | Marcos e alterações deste repositório. |
-| [Núcleo Rust](rust_core/INTEGRATION_VALIDATION.md) | Contrato e plano de validação da integração Rust/Python. |
-
-## Como trabalhamos
-
-- A branch `main` é preservada como linha pública estável do laboratório.
-- Mudanças são preparadas em branches específicas e revisadas antes de integração.
-- A versão original, os patches e as revisões derivadas são identificados separadamente.
-- Resultados informam ambiente, versão, procedimento, evidência e limitações.
-- **PASS**, **FAIL**, **SKIP**, **BLOCKED** e **NOT RUN** não são tratados como equivalentes.
-- Nenhuma correção que altere o sistema é aplicada automaticamente sem autorização.
-- Benchmarks só são comparados quando versão, ambiente, carga e método estão registrados.
-
-## Visibilidade, publicação e reutilização
-
-Este repositório está configurado como **público**. Qualquer pessoa pode visualizar suas páginas e arquivos, navegar pelo histórico e clonar ou baixar o conteúdo. Isso não concede permissão de escrita: alterações de terceiros dependem das permissões do GitHub e de revisão.
-
-O README é exibido automaticamente na página do repositório. **GitHub Pages é opcional** e serve para publicar um site separado; não é necessário para apresentar o laboratório no GitHub.
-
-Ainda não há uma licença de reutilização definida neste repositório. Até que isso seja deliberado, não presuma autorização para redistribuir ou incorporar código e artefatos. Dados privados, credenciais, logs sensíveis e arquivos sem autorização de publicação não devem ser enviados para cá.
-
----
-
 <p align="center">
-  <sub>Pesquisa com evidência. Engenharia incremental. Evolução mensurável.</sub>
+  <sub>NanoMol — compreender, conectar, testar e evoluir.</sub>
 </p>
