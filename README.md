@@ -4,7 +4,6 @@
   <strong>Uma plataforma modular para análise, compreensão e evolução de sistemas digitais.</strong>
 </p>
 
-
 ## O que é o NanoMol?
 
 O **NanoMol** é um projeto de software que reúne ferramentas de análise, raciocínio e aprendizado em uma arquitetura inspirada em sistemas atômicos e moleculares.
@@ -39,6 +38,16 @@ Em termos simples, o fluxo pretendido é:
 
 As decisões importantes devem ser rastreáveis. O sistema não deve confundir uma hipótese com um fato nem aplicar mudanças relevantes sem autorização.
 
+## Baixar e acompanhar atualizações
+
+As versões publicadas do NanoMol devem ficar reunidas em um único lugar, com identificação, notas de atualização e arquivos para download.
+
+- **[Abrir downloads e versões](DOWNLOADS.md)** — explica como encontrar o pacote certo.
+- **[Ver todas as publicações no GitHub](https://github.com/Glauber73/NWin/releases)** — página central de versões e arquivos anexos.
+- **[Consultar o histórico de versões](VERSOES.md)** — registro organizado das publicações e seu estado.
+
+Cada atualização distribuível terá sua própria publicação, com número ou identificador de versão, resumo do que mudou e os arquivos correspondentes. Versões experimentais também poderão ser publicadas e baixadas; serão identificadas como pré-lançamentos, sem serem confundidas com versões estáveis.
+
 ## Como o projeto está organizado?
 
 A estrutura foi separada para que cada parte tenha uma função clara:
@@ -56,11 +65,11 @@ A documentação técnica detalhada fica separada da apresentação geral. Assim
 
 ## Versões e lançador
 
-O lançador será reservado às versões numeradas e estáveis, identificadas somente no formato **MAJOR.MINOR.PATCH** — por exemplo, `1.0.0`.
+Todas as publicações distribuíveis terão uma entrada própria no histórico de versões. Isso inclui versões experimentais, candidatas e estáveis, sempre com seu estado indicado.
 
-Versões de desenvolvimento, identificadores como alpha/beta/RC e revisões de auditoria são importantes para o histórico técnico, mas **não serão apresentadas como opções de lançamento**. Uma versão só entra no lançador depois de cumprir os critérios de validação definidos para uma versão estável.
+O **lançador**, porém, terá um critério mais restrito: somente versões estáveis numeradas no formato **MAJOR.MINOR.PATCH** — por exemplo, `1.0.0` — poderão aparecer como opções normais de uso. Alpha, beta, RC, snapshots e revisões de auditoria podem ser encontrados no histórico e na página de publicações, mas não serão promovidos automaticamente a opções do lançador.
 
-Consulte [Versões](VERSOES.md) para acompanhar os lançamentos numerados.
+Consulte [Versões](VERSOES.md) para conhecer a regra completa.
 
 ## Estado do desenvolvimento
 
