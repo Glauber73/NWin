@@ -1,0 +1,115 @@
+name: Publicar pré-releases NanoMol
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: "Branch que contém release-staging/ com os ZIPs, checksums e notas"
+        required: true
+        type: string
+        default: "release-staging/nanomol-2026-12-14"
+  push:
+    branches:
+      - "release-staging/nanomol-2026-12-14"
+    paths:
+      - "release-staging/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nanomol-prereleases-publication
+  cancel-in-progress: false
+
+jobs:
+  validate-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter os pacotes da branch de preparação
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref || github.ref_name }}
+          path: staging
+
+      - name: Validar integridade e estrutura dos pacotes
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd staging/release-staging
+
+          expected_files=(
+            "NanoMol-0.6.0-alpha28-R5-R1-candidate.zip"
+            "nanomol-v0.7.0-alpha2-clean.zip"
+            "nanomol-v0.7.0-alpha3-clean.zip"
+          )
+
+          for file in "${expected_files[@]}"; do
+            test -s "$file"
+            test -s "$file.sha256"
+          done
+
+          test -s SHA256SUMS.txt
+          sha256sum --check SHA256SUMS.txt
+
+          for file in "${expected_files[@]}"; do
+            unzip -tq "$file"
+            sha256sum "$file" | diff -u "$file.sha256" -
+          done
+
+          test "$(stat -c%s NanoMol-0.6.0-alpha28-R5-R1-candidate.zip)" = "1777936"
+          test "$(stat -c%s nanomol-v0.7.0-alpha2-clean.zip)" = "1558609"
+          test "$(stat -c%s nanomol-v0.7.0-alpha3-clean.zip)" = "1561665"
+
+      - name: Publicar NanoMol 0.6.0-alpha28 R5/R1
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: nanomol-v0.6.0-alpha28-r5-r1
+          name: NanoMol 0.6.0-alpha28 — R5/R1
+          target_commitish: main
+          prerelease: true
+          draft: false
+          make_latest: false
+          overwrite_files: true
+          fail_on_unmatched_files: true
+          body_path: staging/release-staging/RELEASE_NANOMOL_0.6.0-alpha28_R5_R1.md
+          files: |
+            staging/release-staging/NanoMol-0.6.0-alpha28-R5-R1-candidate.zip
+            staging/release-staging/NanoMol-0.6.0-alpha28-R5-R1-candidate.zip.sha256
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publicar NanoMol 0.7.0-alpha2
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: nanomol-v0.7.0-alpha2
+          name: NanoMol 0.7.0-alpha2
+          target_commitish: main
+          prerelease: true
+          draft: false
+          make_latest: false
+          overwrite_files: true
+          fail_on_unmatched_files: true
+          body_path: staging/release-staging/RELEASE_NANOMOL_0.7.0-alpha2.md
+          files: |
+            staging/release-staging/nanomol-v0.7.0-alpha2-clean.zip
+            staging/release-staging/nanomol-v0.7.0-alpha2-clean.zip.sha256
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publicar NanoMol 0.7.0-alpha3
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: nanomol-v0.7.0-alpha3
+          name: NanoMol 0.7.0-alpha3
+          target_commitish: main
+          prerelease: true
+          draft: false
+          make_latest: false
+          overwrite_files: true
+          fail_on_unmatched_files: true
+          body_path: staging/release-staging/RELEASE_NANOMOL_0.7.0-alpha3.md
+          files: |
+            staging/release-staging/nanomol-v0.7.0-alpha3-clean.zip
+            staging/release-staging/nanomol-v0.7.0-alpha3-clean.zip.sha256
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
