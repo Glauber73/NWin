@@ -2,10 +2,6 @@
 NWin is the public research workspace. The active product baseline and its
 validation status are described in laboratorio/ESTADO-ATUAL.md.
 -->
-<p align="center">
-  <img src="assets/brand/nanomol-mark.svg" alt="Símbolo visual do projeto NanoCore / NanoMol" width="176">
-</p>
-
 <h1 align="center">NWin</h1>
 
 <p align="center">
@@ -15,6 +11,8 @@ validation status are described in laboratorio/ESTADO-ATUAL.md.
 <p align="center">
   NanoCore · NanoMol · MicroBox / NanoW · NanoOS / miniOS
 </p>
+
+> **Identidade visual:** o laboratório mantém a marca original do projeto — o N roxo envolvido pelo escudo. Não criar uma identidade alternativa para o NanoCore/NanoMol. O ícone oficial deve ser reutilizado a partir do arquivo original do projeto, sem redesenho ou substituição.
 
 ---
 
