@@ -71,10 +71,16 @@ A auditoria R4 registrou 1.479 aprovados, 29 skips e zero falhas/erros/timeouts 
 | Contrato C-ABI | **Revisão necessária** | Tratar overflow de dimensões, códigos de erro, versão/capacidades da ABI e comprimentos de saída antes de ampliar consumidores. |
 | Workflows | **Não comprovados em main** | Consolidar os dois workflows redundantes e corrigir os gatilhos, depois observar uma execução real. |
 | SQLite | **Dívida de diagnóstico** | Rastrear os ResourceWarnings históricos até seus proprietários e ciclos de vida; os testes selecionados com warnings como erro passaram. |
-| Integração cognitiva | **Parcial** | Demonstrar em cenário controlado o encadeamento indução → Tríade → Livro de Fatos → cristais → síntese/reparação, com proveniência e feedback. |
+| Integração cognitiva | **Parcial; componentes ainda separados** | Demonstrar em cenário controlado o encadeamento indução → Tríade → Livro de Fatos → cristais → síntese/reparação, com proveniência e feedback. |
 | Sandbox | **Implementação atualizada; homologação pendente** | Matriz de inicialização/execução, limites RLIMIT e revisão independente do backend estrito. |
 | Desempenho global | **Sem baseline comparável** | Medir CPU, RAM, latência fria/aquecida, I/O e custo da ponte com carga fixa. |
 | GUI e computador real | **Pendente** | Testar em ambiente gráfico e distribuição-alvo, sem inferir compatibilidade de execução a partir de testes headless. |
+
+### Evidência de integração cognitiva
+
+A inspeção estática encontrou caminhos parciais, mas não um circuito unificado: `nanocore/gui_bridge.py` coleta resultado real da execução, chama telemetria e, em uma ramificação de mutação `causal_universal`, registra sucesso/falha por `registrar_resultado_cristal()`. Essa função persiste regras em `cristais_universais.json`. Já `CristalizadorMolecular` mantém cristais em SQLite. São mecanismos distintos; não há evidência de que o registro JSON atual alimente automaticamente o cristalizador SQLite.
+
+Também não foi encontrada instanciação de `LivroDeFatos()` no código de produção (`nanocore/` e `atomic_mol_core/`); as instanciações localizadas estão nos testes. `PulsoOrbital` recebe um Livro de Fatos como dependência, mas isso não comprova que o runtime principal o crie ou o conecte ao fluxo empírico. Portanto, a ligação indução → Tríade → Livro → cristais → reparação ainda precisa ser implementada e testada como integração, não apenas documentada.
 
 ### Observação sobre SQLite
 
