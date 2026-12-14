@@ -61,6 +61,10 @@ A auditoria anterior reproduziu falhas com a política padrão de 2 s e 128 MiB,
 
 A R4 esclarece que subprocesso com limites de recursos não equivale a isolamento completo do sistema operacional. Não anunciar o backend padrão como sandbox forte para código hostil.
 
+### Observação sobre o GitHub Actions
+
+Os dois workflows Rust/Python existentes são muito semelhantes e atualmente filtram `push` e `pull_request` para a branch `laboratorio/organizacao-inicial`. Isso não cobre automaticamente a integração em `main`. Ainda é necessário consolidar a finalidade dos workflows, corrigir os gatilhos e verificar uma execução real associada ao commit correto. A existência de um arquivo YAML não comprova que a integração tenha passado.
+
 ## 4. Plano de desenvolvimento
 
 ### Frente A — Correção
@@ -107,6 +111,6 @@ A passagem de um ambiente para o outro depende dos gates anteriores. Não instal
 - [Auditoria consolidada](auditorias/NanoMol/AUDITORIA_FUNDACAO_ALPHA28_2026-12-13.md)
 - [Plano mestre de testes](auditorias/NanoMol/PLANO_MESTRE_TESTES_ALPHA28.md)
 - [Manifesto SHA-256](auditorias/NanoMol/NanoMol_alpha28_auditoria_fundacao_R4_SHA256SUMS.md)
-- [Validação da integração Rust/Python](../../rust_core/INTEGRATION_VALIDATION.md)
+- [Validação da integração Rust/Python](../rust_core/INTEGRATION_VALIDATION.md)
 
 Volte ao [índice do laboratório](README.md).
