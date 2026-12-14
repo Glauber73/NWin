@@ -10,7 +10,9 @@ O repositório NWin contém:
 
 Portanto, a afirmação anterior de que o script e o contrato Rust estavam ausentes do repositório já não descreve a árvore atual. A ponte completa é restaurada no runner a partir do snapshot e conferida por SHA-256.
 
-Nesta retomada, o ambiente de análise não possui `rustc` nem `cargo`. Os quatro testes Python que exigem a biblioteca release foram corretamente ignorados por ausência do artefato compilado. A integração nativa continua **não validada**; o fallback Python e os testes de stub não comprovam a ABI real.
+Nesta retomada, o ambiente de análise local não possui `rustc` nem `cargo`; por isso os quatro testes condicionais foram ignorados localmente. Porém, o workflow consolidado executou com sucesso no PR #4 em Ubuntu 24.04.5: Rust/Cargo 1.100.1, Python 3.12.3, 5 testes Rust aprovados, biblioteca release compilada, quatro símbolos C-ABI verificados, SHA-256 da ponte restaurada conferido e 4 testes reais via `ctypes` aprovados. [Execução CI 49209316920](https://github.com/Glauber73/NWin/actions/runs/49209316920).
+
+Conclusão: o caminho Rust nativo está **validado para o contrato atual nesse runner Linux**. Ainda não está homologado em outras distribuições/arquiteturas, e a revisão estática do contrato continua necessária antes de ampliá-lo.
 
 ## Workflows existentes e problema de acionamento
 
@@ -58,4 +60,4 @@ Esses pontos são achados de revisão estática, não bugs confirmados por execu
 - A paridade numérica com o fallback Python respeita tolerâncias declaradas.
 - Versões de toolchain, hash da ponte, logs e artefato são preservados.
 
-Até esses critérios serem observados numa execução real, a ponte nativa permanece **não validada**.
+A validação do contrato atual foi concluída no CI Ubuntu 24.04.5. A ponte permanece sujeita aos limites da revisão estática e ainda requer validação em ambientes adicionais.
