@@ -8,6 +8,11 @@ on:
         required: true
         type: string
         default: "release-staging/nanomol-2026-12-14"
+  push:
+    branches:
+      - "release-staging/nanomol-2026-12-14"
+    paths:
+      - "release-staging/**"
 
 permissions:
   contents: write
@@ -23,7 +28,7 @@ jobs:
       - name: Obter os pacotes da branch de preparação
         uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.source_ref }}
+          ref: ${{ inputs.source_ref || github.ref_name }}
           path: staging
 
       - name: Validar integridade e estrutura dos pacotes
