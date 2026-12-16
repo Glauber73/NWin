@@ -26,3 +26,7 @@ Requisitos: Python 3.10+ e a stdlib — **nada para instalar** (GUI: pacote `pyt
 ## Verificação
 - `python3 -m unittest discover -s nwin/tests` → 24 testes OK (executado no CI antes de publicar)
 - Commit `5b5a840` · 0 dependências fora da stdlib · SHA-256 conferido no CI
+
+## Correção (republicação)
+- **Interface**: o Tkinter não aceita tupla de fallback como família de fonte (`expected integer but got "Helvetica"` no Python 3.14/Linux). As famílias agora são resolvidas em tempo de execução via `tkinter.font.families()` — cada `font=` recebe exatamente uma família. Afetava todas as abas da GUI.
+- **Impacto**: apenas `nwin/interface/tk_app.py` mudou. Nenhum teste, contrato ou comportamento do núcleo foi alterado.
