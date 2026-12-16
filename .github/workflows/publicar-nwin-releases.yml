@@ -1,0 +1,74 @@
+name: Publicar releases NWin
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: "Branch que contém release-staging/ com a ZIP, checksums e notas do NWin"
+        required: true
+        type: string
+        default: "release-staging/nwin-v0.1.0-fase2"
+  push:
+    branches:
+      - "release-staging/nwin-v0.1.0-fase2"
+    paths:
+      - "release-staging/**"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nwin-releases-publication
+  cancel-in-progress: false
+
+jobs:
+  validate-and-publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter os pacotes da branch de preparação
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.source_ref || github.ref_name }}
+          path: staging
+
+      - name: Validar testes do núcleo
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd staging
+          python3 --version
+          python3 -m unittest discover -s nwin/tests
+
+      - name: Validar integridade e estrutura do pacote
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd staging/release-staging
+
+          file="nwin-v0.1.0-fase2.zip"
+          test -s "$file"
+          test -s "$file.sha256"
+          sha256sum --check SHA256SUMS.txt
+          unzip -tq "$file"
+          sha256sum "$file" | diff -u "$file.sha256" -
+          unzip -l "$file" | grep -q "nwin-v0.1.0-fase2/nwin/__init__.py"
+          unzip -l "$file" | grep -q "nwin-v0.1.0-fase2/iniciar-nwin-gui.sh"
+          unzip -l "$file" | grep -q "nwin-v0.1.0-fase2/INICIAR-AQUI.md"
+
+      - name: Publicar NWin v0.1.0-fase2
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: nwin-v0.1.0-fase2
+          name: NWin v0.1.0-fase2 — Fundação · M0 · Fase 2
+          target_commitish: main
+          prerelease: false
+          draft: false
+          make_latest: true
+          overwrite_files: true
+          fail_on_unmatched_files: true
+          body_path: staging/release-staging/RELEASE_NWIN_v0.1.0-fase2.md
+          files: |
+            staging/release-staging/nwin-v0.1.0-fase2.zip
+            staging/release-staging/nwin-v0.1.0-fase2.zip.sha256
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
