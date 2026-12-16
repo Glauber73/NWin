@@ -1,0 +1,1562 @@
+{
+ "gerado_em": "2026-12-16T00:45:55+00:00",
+ "corpus": {
+  "schema_a_execucoes": 73,
+  "programas": 25,
+  "schema_b_execucoes": 124,
+  "jogos_b": 26
+ },
+ "julgamento": {
+  "primeira_execucao_por_programa": 25,
+  "abstencoes_na_1a": 25,
+  "execucoes_com_memoria": 48,
+  "abstencoes_com_memoria": 6,
+  "motivos_abstencao_com_memoria": [
+   "conflito_memoria",
+   "entropia_alta"
+  ],
+  "escolhas": 42,
+  "acerto_tipo": 22,
+  "acerto_nome": 13,
+  "acerto_tipo_quando_real_ok": "8/9",
+  "real_falha_com_escolha": 30
+ },
+ "por_posicao_na_memoria": {
+  "1a": {
+   "n": 25,
+   "abstencoes": 25,
+   "acertos_tipo": 0
+  },
+  "2a": {
+   "n": 13,
+   "abstencoes": 2,
+   "acertos_tipo": 6
+  },
+  "3a+": {
+   "n": 35,
+   "abstencoes": 4,
+   "acertos_tipo": 16
+  }
+ },
+ "simulacao_pre_voo": {
+  "FAIL_antes_de_falha_real": 0,
+  "PASS_com_sucesso_real": 9,
+  "PASS_com_falha_real": 30
+ },
+ "regras": {
+  "dlls_classificadas_pelo_nanomol": 569,
+  "que_a_percepcao_nwin_conhece": 254,
+  "cobertura": 0.446,
+  "dlls_fora_do_mapa_nwin": {
+   "mfplat.dll": 41,
+   "mfreadwrite.dll": 41,
+   "vcruntime140_1.dll": 36,
+   "mscoree.dll": 35,
+   "concrt140.dll": 25,
+   "xinput1_3.dll": 16,
+   "d3dcompiler_43.dll": 12,
+   "eossdk-win64-shipping.dll": 11,
+   "mf.dll": 11,
+   "physx3_x64.dll": 11,
+   "physx3common_x64.dll": 11,
+   "physx3cooking_x64.dll": 11,
+   "x3daudio1_7.dll": 11,
+   "xapofx1_5.dll": 11,
+   "xaudio2_9redist.dll": 8,
+   "unityplayer.dll": 8,
+   "gdiplus.dll": 4,
+   "msvcp120.dll": 2,
+   "msvcr120.dll": 2,
+   "msvcp100.dll": 1,
+   "msvcr100.dll": 1,
+   "d3dx9_39.dll": 1,
+   "d3dcompiler_47.dll": 1,
+   "physxcooking64.dll": 1,
+   "physxloader64.dll": 1,
+   "d3dx10_36.dll": 1,
+   "d3dx9_36.dll": 1
+  }
+ },
+ "esquema_b_por_jogo": {
+  "AssassinsCreed_Game": {
+   "proton": {
+    "execucoes": 5,
+    "sucessos": 4,
+    "tempo_total_s": 46.0
+   }
+  },
+  "AutoRun": {
+   "umu": {
+    "execucoes": 1,
+    "sucessos": 1,
+    "tempo_total_s": 371.0
+   }
+  },
+  "CoDSP": {
+   "proton": {
+    "execucoes": 3,
+    "sucessos": 0,
+    "tempo_total_s": 50.0
+   },
+   "umu": {
+    "execucoes": 2,
+    "sucessos": 0,
+    "tempo_total_s": 208.0
+   },
+   "wine": {
+    "execucoes": 1,
+    "sucessos": 0,
+    "tempo_total_s": 17.0
+   }
+  },
+  "CoDUOSP": {
+   "proton": {
+    "execucoes": 1,
+    "sucessos": 0,
+    "tempo_total_s": 8.0
+   },
+   "umu": {
+    "execucoes": 1,
+    "sucessos": 0,
+    "tempo_total_s": 72.0
+   }
+  },
+  "Cuphead": {
+   "wine": {
+    "execucoes": 3,
+    "sucessos": 2,
+    "tempo_total_s": 443.0
+   }
+  },
+  "DEM2": {
+   "proton": {
+    "execucoes": 1,
+    "sucessos": 0,
+    "tempo_total_s": 5.0
+   }
+  },
+  "DXSETUP": {
+   "proton": {
+    "execucoes": 2,
+    "sucessos": 2,
+    "tempo_total_s": 16.0
+   }
+  },
+  "EpicGamesLauncher": {
+   "proton": {
+    "execucoes": 1,
+    "sucessos": 1,
+    "tempo_total_s": 58.0
+   }
+  },
+  "FarCry4": {
+   "proton": {
+    "execucoes": 2,
+    "sucessos": 1,
+    "tempo_total_s": 462.0
+   }
+  },
+  "FitGirl-Launcher": {
+   "proton": {
+    "execucoes": 1,
+    "sucessos": 0,
+    "tempo_total_s": 6.0
+   }
+  },
+  "Hi-Fi-RUSH": {
+   "proton": {
+    "execucoes": 4,
+    "sucessos": 3,
+    "tempo_total_s": 1903.0
+   },
+   "wine": {
+    "execucoes": 4,
+    "sucessos": 0,
+    "tempo_total_s": 150.0
+   }
+  },
+  "Hollow Knight Silksong": {
+   "wine": {
+    "execucoes": 3,
+    "sucessos": 0,
+    "tempo_total_s": 86.0
+   }
+  },
+  "METAL GEAR RISING REVENGEANCE": {
+   "proton": {
+    "execucoes": 3,
+    "sucessos": 0,
+    "tempo_total_s": 0
+   }
+  },
+  "MonsterHunterRise": {
+   "proton": {
+    "execucoes": 14,
+    "sucessos": 0,
+    "tempo_total_s": 94.0
+   },
+   "umu": {
+    "execucoes": 1,
+    "sucessos": 0,
+    "tempo_total_s": 34.0
+   }
+  },
+  "MonsterHunterWorld": {
+   "proton": {
+    "execucoes": 7,
+    "sucessos": 5,
+    "tempo_total_s": 2247.0
+   }
+  },
+  "NieRAutomata": {
+   "proton": {
+    "execucoes": 9,
+    "sucessos": 1,
+    "tempo_total_s": 79.0
+   },
+   "umu": {
+    "execucoes": 1,
+    "sucessos": 1,
+    "tempo_total_s": 65.0
+   }
+  },
+  "Portal": {
+   "proton": {
+    "execucoes": 1,
+    "sucessos": 1,
+    "tempo_total_s": 509.0
+   },
+   "wine": {
+    "execucoes": 1,
+    "sucessos": 1,
+    "tempo_total_s": 168.0
+   }
+  },
+  "SONIC_GENERATIONS": {
+   "proton": {
+    "execucoes": 1,
+    "sucessos": 0,
+    "tempo_total_s": 13.0
+   }
+  },
+  "SONIC_X_SHADOW_GENERATIONS": {
+   "proton": {
+    "execucoes": 3,
+    "sucessos": 0,
+    "tempo_total_s": 173.0
+   }
+  },
+  "UnleashedRecomp": {
+   "proton": {
+    "execucoes": 1,
+    "sucessos": 1,
+    "tempo_total_s": 40.0
+   }
+  },
+  "autorun": {
+   "umu": {
+    "execucoes": 1,
+    "sucessos": 0,
+    "tempo_total_s": 178.0
+   }
+  },
+  "hl2": {
+   "proton": {
+    "execucoes": 1,
+    "sucessos": 0,
+    "tempo_total_s": 11.0
+   }
+  },
+  "hollow_knight": {
+   "wine": {
+    "execucoes": 1,
+    "sucessos": 1,
+    "tempo_total_s": 163.0
+   }
+  },
+  "mpc-hc64": {
+   "proton": {
+    "execucoes": 1,
+    "sucessos": 1,
+    "tempo_total_s": 60.0
+   }
+  },
+  "portal2": {
+   "proton": {
+    "execucoes": 21,
+    "sucessos": 1,
+    "tempo_total_s": 735.0
+   }
+  },
+  "steam": {
+   "proton": {
+    "execucoes": 4,
+    "sucessos": 4,
+    "tempo_total_s": 39.0
+   }
+  }
+ },
+ "decisoes": [
+  {
+   "sha": "0388d1b6a80b",
+   "prog": "FarCry4.exe",
+   "quando": "2026-11-26 02:24:22",
+   "previo": false,
+   "escolha": null,
+   "estado": "DESCONHECIDO",
+   "abstencao": {
+    "motivo": "entropia_alta",
+    "detalhe": "H(P)=1.000 > 0.85"
+   },
+   "h_p": 1.0,
+   "veredito": "NOT_VERIFIED",
+   "condenacoes": [],
+   "real_runner": "proton:Proton-CachyOS Latest",
+   "real_tipo": "proton",
+   "desfecho": 2,
+   "desf_rotulo": "ok"
+  },
+  {
+   "sha": "0fb105b0b33e",
+   "prog": "CoDSP.exe",
+   "quando": "2026-11-24 03:13:06",
+   "previo": false,
+   "escolha": null,
+   "estado": "DESCONHECIDO",
+   "abstencao": {
+    "motivo": "evidencia_insuficiente",
+    "detalhe": "sem historico e sem necessidade observada"
+   },
+   "h_p": 1.0,
+   "veredito": "NOT_VERIFIED",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "0fb105b0b33e",
+   "prog": "CoDSP.exe",
+   "quando": "2026-11-24 03:13:20",
+   "previo": true,
+   "escolha": "proton:latest",
+   "estado": "INFERIDO",
+   "abstencao": null,
+   "h_p": 0.6163,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "0fb105b0b33e",
+   "prog": "CoDSP.exe",
+   "quando": "2026-11-24 03:13:29",
+   "previo": true,
+   "escolha": "proton:latest",
+   "estado": "INFERIDO",
+   "abstencao": null,
+   "h_p": 0.295,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 2,
+   "desf_rotulo": "ok"
+  },
+  {
+   "sha": "0fb105b0b33e",
+   "prog": "CoDSP.exe",
+   "quando": "2026-11-24 15:01:37",
+   "previo": true,
+   "escolha": null,
+   "estado": "DESCONHECIDO",
+   "abstencao": {
+    "motivo": "conflito_memoria",
+    "detalhe": "wine:system: ok e falha com pesos semelhantes"
+   },
+   "h_p": 0.7878,
+   "veredito": "NOT_VERIFIED",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "18b57b16d8cf",
+   "prog": "portal2.exe",
+   "quando": "2026-11-25 11:06:09",
+   "previo": false,
+   "escolha": null,
+   "estado": "DESCONHECIDO",
+   "abstencao": {
+    "motivo": "entropia_alta",
+    "detalhe": "H(P)=1.000 > 0.85"
+   },
+   "h_p": 1.0,
+   "veredito": "NOT_VERIFIED",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 2,
+   "desf_rotulo": "ok"
+  },
+  {
+   "sha": "205bb9cd405a",
+   "prog": "DEM2.exe",
+   "quando": "2026-11-24 03:22:47",
+   "previo": false,
+   "escolha": null,
+   "estado": "DESCONHECIDO",
+   "abstencao": {
+    "motivo": "entropia_alta",
+    "detalhe": "H(P)=1.000 > 0.85"
+   },
+   "h_p": 1.0,
+   "veredito": "NOT_VERIFIED",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 2,
+   "desf_rotulo": "ok"
+  },
+  {
+   "sha": "25054eadef26",
+   "prog": "UnleashedRecomp.exe",
+   "quando": "2026-11-25 11:03:04",
+   "previo": false,
+   "escolha": null,
+   "estado": "DESCONHECIDO",
+   "abstencao": {
+    "motivo": "entropia_alta",
+    "detalhe": "H(P)=1.000 > 0.85"
+   },
+   "h_p": 1.0,
+   "veredito": "NOT_VERIFIED",
+   "condenacoes": [],
+   "real_runner": "proton:Proton-CachyOS Latest",
+   "real_tipo": "proton",
+   "desfecho": 2,
+   "desf_rotulo": "ok"
+  },
+  {
+   "sha": "29fa23a9ce24",
+   "prog": "MonsterHunterRise.exe",
+   "quando": "2026-11-24 13:24:37",
+   "previo": false,
+   "escolha": null,
+   "estado": "DESCONHECIDO",
+   "abstencao": {
+    "motivo": "entropia_alta",
+    "detalhe": "H(P)=1.000 > 0.85"
+   },
+   "h_p": 1.0,
+   "veredito": "NOT_VERIFIED",
+   "condenacoes": [],
+   "real_runner": "proton:Proton-CachyOS Latest",
+   "real_tipo": "proton",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "29fa23a9ce24",
+   "prog": "MonsterHunterRise.exe",
+   "quando": "2026-11-24 13:25:52",
+   "previo": true,
+   "escolha": "proton:latest",
+   "estado": "INFERIDO",
+   "abstencao": null,
+   "h_p": 0.8383,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "29fa23a9ce24",
+   "prog": "MonsterHunterRise.exe",
+   "quando": "2026-11-24 13:26:28",
+   "previo": true,
+   "escolha": "proton:latest",
+   "estado": "INFERIDO",
+   "abstencao": null,
+   "h_p": 0.6932,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "29fa23a9ce24",
+   "prog": "MonsterHunterRise.exe",
+   "quando": "2026-11-24 15:02:56",
+   "previo": true,
+   "escolha": "proton:latest",
+   "estado": "INFERIDO",
+   "abstencao": null,
+   "h_p": 0.5379,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "proton:Proton-CachyOS Latest",
+   "real_tipo": "proton",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "29fa23a9ce24",
+   "prog": "MonsterHunterRise.exe",
+   "quando": "2026-11-25 00:58:52",
+   "previo": true,
+   "escolha": "proton:latest",
+   "estado": "INFERIDO",
+   "abstencao": null,
+   "h_p": 0.3627,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "proton:Proton-CachyOS Latest",
+   "real_tipo": "proton",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "29fa23a9ce24",
+   "prog": "MonsterHunterRise.exe",
+   "quando": "2026-11-25 01:00:23",
+   "previo": true,
+   "escolha": "proton:latest",
+   "estado": "INFERIDO",
+   "abstencao": null,
+   "h_p": 0.295,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "proton:Proton-CachyOS Latest",
+   "real_tipo": "proton",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "29fa23a9ce24",
+   "prog": "MonsterHunterRise.exe",
+   "quando": "2026-11-25 01:03:43",
+   "previo": true,
+   "escolha": "proton:latest",
+   "estado": "INFERIDO",
+   "abstencao": null,
+   "h_p": 0.2621,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "29fa23a9ce24",
+   "prog": "MonsterHunterRise.exe",
+   "quando": "2026-11-25 01:04:16",
+   "previo": true,
+   "escolha": "proton:latest",
+   "estado": "INFERIDO",
+   "abstencao": null,
+   "h_p": 0.19,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "29fa23a9ce24",
+   "prog": "MonsterHunterRise.exe",
+   "quando": "2026-11-25 01:32:25",
+   "previo": true,
+   "escolha": "proton:latest",
+   "estado": "INFERIDO",
+   "abstencao": null,
+   "h_p": 0.1553,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "29fa23a9ce24",
+   "prog": "MonsterHunterRise.exe",
+   "quando": "2026-11-25 01:35:29",
+   "previo": true,
+   "escolha": "proton:latest",
+   "estado": "INFERIDO",
+   "abstencao": null,
+   "h_p": 0.1355,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "29fa23a9ce24",
+   "prog": "MonsterHunterRise.exe",
+   "quando": "2026-11-25 01:38:46",
+   "previo": true,
+   "escolha": "proton:latest",
+   "estado": "INFERIDO",
+   "abstencao": null,
+   "h_p": 0.123,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "29fa23a9ce24",
+   "prog": "MonsterHunterRise.exe",
+   "quando": "2026-11-25 01:39:06",
+   "previo": true,
+   "escolha": "proton:latest",
+   "estado": "INFERIDO",
+   "abstencao": null,
+   "h_p": 0.1145,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "29fa23a9ce24",
+   "prog": "MonsterHunterRise.exe",
+   "quando": "2026-11-25 01:39:24",
+   "previo": true,
+   "escolha": "proton:latest",
+   "estado": "INFERIDO",
+   "abstencao": null,
+   "h_p": 0.1084,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "29fa23a9ce24",
+   "prog": "MonsterHunterRise.exe",
+   "quando": "2026-11-25 01:40:28",
+   "previo": true,
+   "escolha": "proton:latest",
+   "estado": "INFERIDO",
+   "abstencao": null,
+   "h_p": 0.1038,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "29fa23a9ce24",
+   "prog": "MonsterHunterRise.exe",
+   "quando": "2026-11-25 02:12:14",
+   "previo": true,
+   "escolha": "proton:latest",
+   "estado": "INFERIDO",
+   "abstencao": null,
+   "h_p": 0.1005,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "29fa23a9ce24",
+   "prog": "MonsterHunterRise.exe",
+   "quando": "2026-11-25 12:21:31",
+   "previo": true,
+   "escolha": "proton:latest",
+   "estado": "INFERIDO",
+   "abstencao": null,
+   "h_p": 0.1007,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "29fa23a9ce24",
+   "prog": "MonsterHunterRise.exe",
+   "quando": "2026-11-25 12:26:19",
+   "previo": true,
+   "escolha": "proton:latest",
+   "estado": "INFERIDO",
+   "abstencao": null,
+   "h_p": 0.0984,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "29fa23a9ce24",
+   "prog": "MonsterHunterRise.exe",
+   "quando": "2026-11-25 12:26:37",
+   "previo": true,
+   "escolha": "proton:latest",
+   "estado": "INFERIDO",
+   "abstencao": null,
+   "h_p": 0.0966,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "proton:UMU-Proton-11.0-2e-x86_64",
+   "real_tipo": "proton",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "29fa23a9ce24",
+   "prog": "MonsterHunterRise.exe",
+   "quando": "2026-11-26 02:33:43",
+   "previo": true,
+   "escolha": "proton:latest",
+   "estado": "INFERIDO",
+   "abstencao": null,
+   "h_p": 0.3755,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "proton:Proton-CachyOS Latest",
+   "real_tipo": "proton",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "29fa23a9ce24",
+   "prog": "MonsterHunterRise.exe",
+   "quando": "2026-11-26 02:34:14",
+   "previo": true,
+   "escolha": "proton:latest",
+   "estado": "INFERIDO",
+   "abstencao": null,
+   "h_p": 0.362,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "proton:UMU-Proton-11.0-2e-x86_64",
+   "real_tipo": "proton",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "29fa23a9ce24",
+   "prog": "MonsterHunterRise.exe",
+   "quando": "2026-11-26 02:35:58",
+   "previo": true,
+   "escolha": "proton:latest",
+   "estado": "INFERIDO",
+   "abstencao": null,
+   "h_p": 0.2089,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "3f4ffc4642f0",
+   "prog": "Hi-Fi-RUSH.exe",
+   "quando": "2026-11-20 22:43:54",
+   "previo": false,
+   "escolha": null,
+   "estado": "DESCONHECIDO",
+   "abstencao": {
+    "motivo": "entropia_alta",
+    "detalhe": "H(P)=1.000 > 0.85"
+   },
+   "h_p": 1.0,
+   "veredito": "NOT_VERIFIED",
+   "condenacoes": [],
+   "real_runner": "proton:Proton-CachyOS Latest",
+   "real_tipo": "proton",
+   "desfecho": 2,
+   "desf_rotulo": "ok"
+  },
+  {
+   "sha": "3f4ffc4642f0",
+   "prog": "Hi-Fi-RUSH.exe",
+   "quando": "2026-11-21 22:37:58",
+   "previo": true,
+   "escolha": "proton:Proton-CachyOS Latest",
+   "estado": "CONFIRMADO_EM_TESTE",
+   "abstencao": null,
+   "h_p": 0.7035,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "proton:Proton-CachyOS Latest",
+   "real_tipo": "proton",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "3f4ffc4642f0",
+   "prog": "Hi-Fi-RUSH.exe",
+   "quando": "2026-11-21 22:41:36",
+   "previo": true,
+   "escolha": null,
+   "estado": "DESCONHECIDO",
+   "abstencao": {
+    "motivo": "conflito_memoria",
+    "detalhe": "proton:Proton-CachyOS Latest: ok e falha com pesos semelhantes"
+   },
+   "h_p": 0.9999,
+   "veredito": "NOT_VERIFIED",
+   "condenacoes": [],
+   "real_runner": "proton:Proton-CachyOS Latest",
+   "real_tipo": "proton",
+   "desfecho": 2,
+   "desf_rotulo": "ok"
+  },
+  {
+   "sha": "3f4ffc4642f0",
+   "prog": "Hi-Fi-RUSH.exe",
+   "quando": "2026-11-24 12:52:55",
+   "previo": true,
+   "escolha": null,
+   "estado": "DESCONHECIDO",
+   "abstencao": {
+    "motivo": "conflito_memoria",
+    "detalhe": "proton:Proton-CachyOS Latest: ok e falha com pesos semelhantes"
+   },
+   "h_p": 0.8709,
+   "veredito": "NOT_VERIFIED",
+   "condenacoes": [],
+   "real_runner": "proton:Proton-CachyOS Latest",
+   "real_tipo": "proton",
+   "desfecho": 2,
+   "desf_rotulo": "ok"
+  },
+  {
+   "sha": "3f4ffc4642f0",
+   "prog": "Hi-Fi-RUSH.exe",
+   "quando": "2026-11-25 00:13:52",
+   "previo": true,
+   "escolha": "proton:Proton-CachyOS Latest",
+   "estado": "CONFIRMADO_EM_TESTE",
+   "abstencao": null,
+   "h_p": 0.6962,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "proton:Proton-CachyOS Latest",
+   "real_tipo": "proton",
+   "desfecho": 1,
+   "desf_rotulo": "ok-ressalvas"
+  },
+  {
+   "sha": "3f4ffc4642f0",
+   "prog": "Hi-Fi-RUSH.exe",
+   "quando": "2026-11-28 00:42:16",
+   "previo": true,
+   "escolha": "proton:Proton-CachyOS Latest",
+   "estado": "CONFIRMADO_EM_TESTE",
+   "abstencao": null,
+   "h_p": 0.5626,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "proton:Proton-CachyOS Latest",
+   "real_tipo": "proton",
+   "desfecho": 1,
+   "desf_rotulo": "ok-ressalvas"
+  },
+  {
+   "sha": "3f4ffc4642f0",
+   "prog": "Hi-Fi-RUSH.exe",
+   "quando": "2026-11-30 10:01:59",
+   "previo": true,
+   "escolha": "proton:Proton-CachyOS Latest",
+   "estado": "CONFIRMADO_EM_TESTE",
+   "abstencao": null,
+   "h_p": 0.4878,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "proton:Proton-CachyOS Latest",
+   "real_tipo": "proton",
+   "desfecho": 2,
+   "desf_rotulo": "ok"
+  },
+  {
+   "sha": "3f4ffc4642f0",
+   "prog": "Hi-Fi-RUSH.exe",
+   "quando": "2026-12-02 10:06:27",
+   "previo": true,
+   "escolha": "proton:Proton-CachyOS Latest",
+   "estado": "CONFIRMADO_EM_TESTE",
+   "abstencao": null,
+   "h_p": 0.407,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "proton:Proton-CachyOS Latest",
+   "real_tipo": "proton",
+   "desfecho": 2,
+   "desf_rotulo": "ok"
+  },
+  {
+   "sha": "3f4ffc4642f0",
+   "prog": "Hi-Fi-RUSH.exe",
+   "quando": "2026-12-02 16:40:03",
+   "previo": true,
+   "escolha": "proton:Proton-CachyOS Latest",
+   "estado": "CONFIRMADO_EM_TESTE",
+   "abstencao": null,
+   "h_p": 0.3374,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "proton:Proton-CachyOS Latest",
+   "real_tipo": "proton",
+   "desfecho": 2,
+   "desf_rotulo": "ok"
+  },
+  {
+   "sha": "3f4ffc4642f0",
+   "prog": "Hi-Fi-RUSH.exe",
+   "quando": "2026-12-05 20:08:03",
+   "previo": true,
+   "escolha": "proton:Proton-CachyOS Latest",
+   "estado": "CONFIRMADO_EM_TESTE",
+   "abstencao": null,
+   "h_p": 0.3261,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "proton:Proton-CachyOS Latest",
+   "real_tipo": "proton",
+   "desfecho": 2,
+   "desf_rotulo": "ok"
+  },
+  {
+   "sha": "3f4ffc4642f0",
+   "prog": "Hi-Fi-RUSH.exe",
+   "quando": "2026-12-06 22:46:28",
+   "previo": true,
+   "escolha": "proton:Proton-CachyOS Latest",
+   "estado": "CONFIRMADO_EM_TESTE",
+   "abstencao": null,
+   "h_p": 0.2993,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "proton:Proton-CachyOS Latest",
+   "real_tipo": "proton",
+   "desfecho": 1,
+   "desf_rotulo": "ok-ressalvas"
+  },
+  {
+   "sha": "4d3d0f55afbb",
+   "prog": "hollow_knight.exe",
+   "quando": "2026-11-24 12:45:12",
+   "previo": false,
+   "escolha": null,
+   "estado": "DESCONHECIDO",
+   "abstencao": {
+    "motivo": "entropia_alta",
+    "detalhe": "H(P)=1.000 > 0.85"
+   },
+   "h_p": 1.0,
+   "veredito": "NOT_VERIFIED",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 2,
+   "desf_rotulo": "ok"
+  },
+  {
+   "sha": "4d3d0f55afbb",
+   "prog": "hollow_knight.exe",
+   "quando": "2026-11-24 12:49:37",
+   "previo": true,
+   "escolha": "wine:system",
+   "estado": "CONFIRMADO_EM_TESTE",
+   "abstencao": null,
+   "h_p": 0.6164,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 2,
+   "desf_rotulo": "ok"
+  },
+  {
+   "sha": "5957b04989de",
+   "prog": "Hollow Knight Silksong.exe",
+   "quando": "2026-11-24 03:26:04",
+   "previo": false,
+   "escolha": null,
+   "estado": "DESCONHECIDO",
+   "abstencao": {
+    "motivo": "entropia_alta",
+    "detalhe": "H(P)=1.000 > 0.85"
+   },
+   "h_p": 1.0,
+   "veredito": "NOT_VERIFIED",
+   "condenacoes": [],
+   "real_runner": "proton:Proton-CachyOS Latest",
+   "real_tipo": "proton",
+   "desfecho": 2,
+   "desf_rotulo": "ok"
+  },
+  {
+   "sha": "5957b04989de",
+   "prog": "Hollow Knight Silksong.exe",
+   "quando": "2026-11-24 03:26:04",
+   "previo": true,
+   "escolha": "proton:Proton-CachyOS Latest",
+   "estado": "CONFIRMADO_EM_TESTE",
+   "abstencao": null,
+   "h_p": 0.6932,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "proton:Proton-CachyOS Latest",
+   "real_tipo": "proton",
+   "desfecho": 2,
+   "desf_rotulo": "ok"
+  },
+  {
+   "sha": "5cb80b151c8c",
+   "prog": "MonsterHunterWorld.exe",
+   "quando": "2026-11-25 02:36:29",
+   "previo": false,
+   "escolha": null,
+   "estado": "DESCONHECIDO",
+   "abstencao": {
+    "motivo": "entropia_alta",
+    "detalhe": "H(P)=1.000 > 0.85"
+   },
+   "h_p": 1.0,
+   "veredito": "NOT_VERIFIED",
+   "condenacoes": [],
+   "real_runner": "proton:Proton-CachyOS Latest",
+   "real_tipo": "proton",
+   "desfecho": 1,
+   "desf_rotulo": "ok-ressalvas"
+  },
+  {
+   "sha": "7174741f46ab",
+   "prog": "METAL GEAR RISING REVENGEANCE.exe",
+   "quando": "2026-11-24 13:24:11",
+   "previo": false,
+   "escolha": null,
+   "estado": "DESCONHECIDO",
+   "abstencao": {
+    "motivo": "entropia_alta",
+    "detalhe": "H(P)=1.000 > 0.85"
+   },
+   "h_p": 1.0,
+   "veredito": "NOT_VERIFIED",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 2,
+   "desf_rotulo": "ok"
+  },
+  {
+   "sha": "76a6924cc7dc",
+   "prog": "NieRAutomata.exe",
+   "quando": "2026-11-25 00:23:19",
+   "previo": false,
+   "escolha": null,
+   "estado": "DESCONHECIDO",
+   "abstencao": {
+    "motivo": "entropia_alta",
+    "detalhe": "H(P)=1.000 > 0.85"
+   },
+   "h_p": 1.0,
+   "veredito": "NOT_VERIFIED",
+   "condenacoes": [],
+   "real_runner": "proton:Proton-CachyOS Latest",
+   "real_tipo": "proton",
+   "desfecho": 2,
+   "desf_rotulo": "ok"
+  },
+  {
+   "sha": "76a6924cc7dc",
+   "prog": "NieRAutomata.exe",
+   "quando": "2026-11-25 02:54:36",
+   "previo": true,
+   "escolha": "proton:Proton-CachyOS Latest",
+   "estado": "CONFIRMADO_EM_TESTE",
+   "abstencao": null,
+   "h_p": 0.6943,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "proton:Proton-CachyOS Latest",
+   "real_tipo": "proton",
+   "desfecho": 2,
+   "desf_rotulo": "ok"
+  },
+  {
+   "sha": "78bf5fcb435e",
+   "prog": "Portal.exe",
+   "quando": "2026-11-25 11:40:20",
+   "previo": false,
+   "escolha": null,
+   "estado": "DESCONHECIDO",
+   "abstencao": {
+    "motivo": "entropia_alta",
+    "detalhe": "H(P)=1.000 > 0.85"
+   },
+   "h_p": 1.0,
+   "veredito": "NOT_VERIFIED",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 2,
+   "desf_rotulo": "ok"
+  },
+  {
+   "sha": "80b9aebe3765",
+   "prog": "MonsterHunterRise.exe",
+   "quando": "2026-11-25 12:24:02",
+   "previo": false,
+   "escolha": null,
+   "estado": "DESCONHECIDO",
+   "abstencao": {
+    "motivo": "entropia_alta",
+    "detalhe": "H(P)=1.000 > 0.85"
+   },
+   "h_p": 1.0,
+   "veredito": "NOT_VERIFIED",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "80b9aebe3765",
+   "prog": "MonsterHunterRise.exe",
+   "quando": "2026-11-25 12:24:49",
+   "previo": true,
+   "escolha": "proton:latest",
+   "estado": "INFERIDO",
+   "abstencao": null,
+   "h_p": 0.6163,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "proton:Proton-CachyOS Latest",
+   "real_tipo": "proton",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "80b9aebe3765",
+   "prog": "MonsterHunterRise.exe",
+   "quando": "2026-11-26 02:18:02",
+   "previo": true,
+   "escolha": "proton:latest",
+   "estado": "INFERIDO",
+   "abstencao": null,
+   "h_p": 0.6992,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "proton:Proton-CachyOS Latest",
+   "real_tipo": "proton",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "80b9aebe3765",
+   "prog": "MonsterHunterRise.exe",
+   "quando": "2026-11-26 02:36:31",
+   "previo": true,
+   "escolha": "proton:latest",
+   "estado": "INFERIDO",
+   "abstencao": null,
+   "h_p": 0.5442,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "proton:Proton-CachyOS Latest",
+   "real_tipo": "proton",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "812a7d4ff471",
+   "prog": "SonicColorsUltimate.exe",
+   "quando": "2026-11-24 14:58:21",
+   "previo": false,
+   "escolha": null,
+   "estado": "DESCONHECIDO",
+   "abstencao": {
+    "motivo": "entropia_alta",
+    "detalhe": "H(P)=1.000 > 0.85"
+   },
+   "h_p": 1.0,
+   "veredito": "NOT_VERIFIED",
+   "condenacoes": [],
+   "real_runner": "proton:Proton-CachyOS Latest",
+   "real_tipo": "proton",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "8ea7dee4299d",
+   "prog": "CoDMP.exe",
+   "quando": "2026-11-24 03:15:15",
+   "previo": false,
+   "escolha": null,
+   "estado": "DESCONHECIDO",
+   "abstencao": {
+    "motivo": "evidencia_insuficiente",
+    "detalhe": "sem historico e sem necessidade observada"
+   },
+   "h_p": 1.0,
+   "veredito": "NOT_VERIFIED",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "a72c3345c1e7",
+   "prog": "AssassinsCreed_Game.exe",
+   "quando": "2026-11-25 00:16:52",
+   "previo": false,
+   "escolha": null,
+   "estado": "DESCONHECIDO",
+   "abstencao": {
+    "motivo": "entropia_alta",
+    "detalhe": "H(P)=1.000 > 0.85"
+   },
+   "h_p": 1.0,
+   "veredito": "NOT_VERIFIED",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 1,
+   "desf_rotulo": "ok-ressalvas"
+  },
+  {
+   "sha": "ac96016f1511",
+   "prog": "vcredist_2015-2019_x86.exe",
+   "quando": "2026-12-06 09:52:48",
+   "previo": false,
+   "escolha": null,
+   "estado": "DESCONHECIDO",
+   "abstencao": {
+    "motivo": "evidencia_insuficiente",
+    "detalhe": "sem historico e sem necessidade observada"
+   },
+   "h_p": 1.0,
+   "veredito": "NOT_VERIFIED",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 1,
+   "desf_rotulo": "ok-ressalvas"
+  },
+  {
+   "sha": "ac96016f1511",
+   "prog": "vcredist_2015-2019_x86.exe",
+   "quando": "2026-12-06 09:54:55",
+   "previo": true,
+   "escolha": null,
+   "estado": "DESCONHECIDO",
+   "abstencao": {
+    "motivo": "entropia_alta",
+    "detalhe": "H(P)=0.943 > 0.85"
+   },
+   "h_p": 0.9434,
+   "veredito": "NOT_VERIFIED",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "b6c82087a2c4",
+   "prog": "vcredist_2015-2019_x64.exe",
+   "quando": "2026-12-06 09:52:45",
+   "previo": false,
+   "escolha": null,
+   "estado": "DESCONHECIDO",
+   "abstencao": {
+    "motivo": "evidencia_insuficiente",
+    "detalhe": "sem historico e sem necessidade observada"
+   },
+   "h_p": 1.0,
+   "veredito": "NOT_VERIFIED",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 1,
+   "desf_rotulo": "ok-ressalvas"
+  },
+  {
+   "sha": "b6c82087a2c4",
+   "prog": "vcredist_2015-2019_x64.exe",
+   "quando": "2026-12-06 09:55:39",
+   "previo": true,
+   "escolha": null,
+   "estado": "DESCONHECIDO",
+   "abstencao": {
+    "motivo": "entropia_alta",
+    "detalhe": "H(P)=0.943 > 0.85"
+   },
+   "h_p": 0.9434,
+   "veredito": "NOT_VERIFIED",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "be6a0d3f7b6b",
+   "prog": "Jet Lancer.exe",
+   "quando": "2026-11-24 13:19:35",
+   "previo": false,
+   "escolha": null,
+   "estado": "DESCONHECIDO",
+   "abstencao": {
+    "motivo": "entropia_alta",
+    "detalhe": "H(P)=1.000 > 0.85"
+   },
+   "h_p": 1.0,
+   "veredito": "NOT_VERIFIED",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 2,
+   "desf_rotulo": "ok"
+  },
+  {
+   "sha": "c17e57c060f0",
+   "prog": "CoDUOSP.exe",
+   "quando": "2026-11-26 02:28:04",
+   "previo": false,
+   "escolha": null,
+   "estado": "DESCONHECIDO",
+   "abstencao": {
+    "motivo": "evidencia_insuficiente",
+    "detalhe": "sem historico e sem necessidade observada"
+   },
+   "h_p": 1.0,
+   "veredito": "NOT_VERIFIED",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "c17e57c060f0",
+   "prog": "CoDUOSP.exe",
+   "quando": "2026-11-26 02:28:22",
+   "previo": true,
+   "escolha": "proton:latest",
+   "estado": "INFERIDO",
+   "abstencao": null,
+   "h_p": 0.6163,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "c4e8ea6d630b",
+   "prog": "SONIC_GENERATIONS.exe",
+   "quando": "2026-11-26 02:17:16",
+   "previo": false,
+   "escolha": null,
+   "estado": "DESCONHECIDO",
+   "abstencao": {
+    "motivo": "entropia_alta",
+    "detalhe": "H(P)=1.000 > 0.85"
+   },
+   "h_p": 1.0,
+   "veredito": "NOT_VERIFIED",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "c4e8ea6d630b",
+   "prog": "SONIC_GENERATIONS.exe",
+   "quando": "2026-11-26 02:17:42",
+   "previo": true,
+   "escolha": "proton:latest",
+   "estado": "INFERIDO",
+   "abstencao": null,
+   "h_p": 0.6163,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "c4e8ea6d630b",
+   "prog": "SONIC_GENERATIONS.exe",
+   "quando": "2026-11-26 02:24:54",
+   "previo": true,
+   "escolha": "proton:latest",
+   "estado": "INFERIDO",
+   "abstencao": null,
+   "h_p": 0.295,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "c5fffd221234",
+   "prog": "Cuphead.exe",
+   "quando": "2026-11-24 03:18:28",
+   "previo": false,
+   "escolha": null,
+   "estado": "DESCONHECIDO",
+   "abstencao": {
+    "motivo": "entropia_alta",
+    "detalhe": "H(P)=1.000 > 0.85"
+   },
+   "h_p": 1.0,
+   "veredito": "NOT_VERIFIED",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 2,
+   "desf_rotulo": "ok"
+  },
+  {
+   "sha": "c5fffd221234",
+   "prog": "Cuphead.exe",
+   "quando": "2026-11-24 03:24:19",
+   "previo": true,
+   "escolha": "wine:system",
+   "estado": "CONFIRMADO_EM_TESTE",
+   "abstencao": null,
+   "h_p": 0.6164,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 2,
+   "desf_rotulo": "ok"
+  },
+  {
+   "sha": "c5fffd221234",
+   "prog": "Cuphead.exe",
+   "quando": "2026-11-24 03:24:19",
+   "previo": true,
+   "escolha": "wine:system",
+   "estado": "CONFIRMADO_EM_TESTE",
+   "abstencao": null,
+   "h_p": 0.295,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "c5fffd221234",
+   "prog": "Cuphead.exe",
+   "quando": "2026-11-25 00:15:37",
+   "previo": true,
+   "escolha": null,
+   "estado": "DESCONHECIDO",
+   "abstencao": {
+    "motivo": "conflito_memoria",
+    "detalhe": "wine:system: ok e falha com pesos semelhantes"
+   },
+   "h_p": 0.7905,
+   "veredito": "NOT_VERIFIED",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 2,
+   "desf_rotulo": "ok"
+  },
+  {
+   "sha": "c755c7da411c",
+   "prog": "CoDSP.exe",
+   "quando": "2026-11-26 02:26:50",
+   "previo": false,
+   "escolha": null,
+   "estado": "DESCONHECIDO",
+   "abstencao": {
+    "motivo": "evidencia_insuficiente",
+    "detalhe": "sem historico e sem necessidade observada"
+   },
+   "h_p": 1.0,
+   "veredito": "NOT_VERIFIED",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "c755c7da411c",
+   "prog": "CoDSP.exe",
+   "quando": "2026-11-26 02:27:14",
+   "previo": true,
+   "escolha": "proton:latest",
+   "estado": "INFERIDO",
+   "abstencao": null,
+   "h_p": 0.6163,
+   "veredito": "PASS",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  },
+  {
+   "sha": "ece49751942c",
+   "prog": "SONIC_X_SHADOW_GENERATIONS.exe",
+   "quando": "2026-11-26 02:25:29",
+   "previo": false,
+   "escolha": null,
+   "estado": "DESCONHECIDO",
+   "abstencao": {
+    "motivo": "entropia_alta",
+    "detalhe": "H(P)=1.000 > 0.85"
+   },
+   "h_p": 1.0,
+   "veredito": "NOT_VERIFIED",
+   "condenacoes": [],
+   "real_runner": "wine:system",
+   "real_tipo": "wine",
+   "desfecho": 0,
+   "desf_rotulo": "fail"
+  }
+ ]
+}
