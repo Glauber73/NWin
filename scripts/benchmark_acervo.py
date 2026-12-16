@@ -143,10 +143,6 @@ def main() -> int:
     acertou_com_sucesso = [d for d in acertou_tipo if d["desfecho"] == 2]
     real_falha = [d for d in escolheu if d["desfecho"] == 0]
 
-    por_posicao: dict[int, dict] = {}
-    for d in com_previo:
-        chave = min(d.get("_pos", 2), 3)
-        bloco = por_posicao.setdefault(chave, {"n": 0, "acertos": 0, "abstencoes": 0})
     pos_contagem: dict[str, list] = {}
     for sha, regs in sorted(grupos.items()):
         contador = 0
@@ -155,7 +151,6 @@ def main() -> int:
             rotulo = "1a" if contador == 1 else ("2a" if contador == 2 else "3a+")
             pos_contagem.setdefault(rotulo, []).append(d)
 
-    concordancia_sim = 0
     falhas_anticipadas = [d for d in linhas if d["veredito"] == "FAIL" and d["desfecho"] == 0]
     pass_com_sucesso = [d for d in linhas if d["veredito"] == "PASS" and d["desfecho"] == 2]
     pass_com_falha = [d for d in linhas if d["veredito"] == "PASS" and d["desfecho"] == 0]
@@ -208,6 +203,8 @@ def main() -> int:
             "dlls_classificadas_pelo_nanomol": regra_total,
             "que_a_percepcao_nwin_conhece": regra_conhecida,
             "cobertura": round(regra_conhecida / regra_total, 3) if regra_total else 0.0,
+            "dlls_unicas_no_corpus": len(dll_cobertas_nwin),
+            "dlls_unicas_conhecidas": len(dll_cobertas_nwin & mapa_nwin),
             "dlls_fora_do_mapa_nwin": dict(sorted(dll_desconhecidas_nwin.items(),
                                                   key=lambda kv: -kv[1])),
         },

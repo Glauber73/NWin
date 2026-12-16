@@ -37,9 +37,9 @@ scripts, `.py` e textos). Desses, extraímos dois corpora:
 |---|---|
 | Acerto por **família** de runner (wine↔wine, proton↔proton) | **22/42 (52%)** |
 | Acerto por **nome exato** | 13/42 (31%) |
-| Quando a execução real foi **sucesso**: acerto | **11/12 (92%)** |
-| 2ª execução do programa | 5/9 |
-| 3ª execução em diante | 16/32 (50%) |
+| Quando a execução real foi sucesso estrito (`ok`): acerto | **8/9 (89%)** — contando `ok-ressalvas` como sucesso: 11/12 |
+| 2ª execução do programa | 6/11 |
+| 3ª execução em diante | 16/31 (52%) |
 
 ### Pré-voo (`simular`)
 
@@ -51,8 +51,10 @@ scripts, `.py` e textos). Desses, extraímos dois corpora:
 
 ### Cobertura de percepção
 
-`percepcao._MAPA_DLL` reconhece **254/569 (44,6%)** das DLLs que o nanomol classificava.
-Lacunas maiores: `mfplat.dll`, `mfreadwrite.dll`, `vcruntime140_1.dll`, `mscoree.dll`,
+`percepcao._MAPA_DLL` reconhece **254/569 (44,6%)** das classificações de DLL que o
+nanomol gravou (por ocorrência — o MonsterHunterRise, com 19 execuções, domina a conta).
+Por DLL **única** o quadro é mais duro: **10/37 (27%)** do corpus. Lacunas maiores por
+frequência: `mfplat.dll`, `mfreadwrite.dll`, `vcruntime140_1.dll`, `mscoree.dll`,
 `concrt140.dll`, `xinput1_3.dll`, `d3dcompiler_43.dll`, `eossdk-win64-shipping.dll`,
 `mf.dll`, `physx3*.dll`.
 
@@ -76,7 +78,7 @@ do runner *escolhido*; com a memória espalhada por variantes de nome, ela **nun
 dispara**. É o único achado que é defeito real de modelagem, e explica por que o NWin
 nunca condenou antecipadamente um runner que já falhou 5 vezes.
 
-**3. Aprende rápido quando o sinal é limpo.** 92% de acerto sobre execuções que deram
+**3. Aprende rápido quando o sinal é limpo.** 8/9 de acerto sobre execuções que deram
 certo, e abstenções corretas quando o histórico conflita. O mecanismo base funciona.
 
 ## Propostas de melhoria (em ordem de impacto)
@@ -85,9 +87,10 @@ certo, e abstenções corretas quando o histórico conflita. O mecanismo base fu
    (`proton:*`, `wine:*`) com o nome concreto como detalhe: a escolha herda a condenação
    das variantes, e a condenação dispara (resolve o achado 2). Mudança no
    `resumo_por_runner`/`julgar`, ~1 dia.
-2. **Mapear as 315 DLLs faltantes** em `percepcao._MAPA_DLL` a partir do corpus
-   (tabela já extraída em `corpus_a.jsonl`): percepção sobe de 44,6% para ~95% das
-   ocorrências reais. Mecânico, ~meio dia.
+2. **Mapear as DLLs faltantes** em `percepcao._MAPA_DLL` a partir do corpus
+   (27 DLLs únicas fora do mapa; a tabela completa está em `evidencias/benchmark-acervo.json`
+   → `regras.dlls_fora_do_mapa_nwin`, com contagem de ocorrências para priorizar):
+   percepção sobe de 10/37 para ~100% das DLLs únicas do acervo. Mecânico, ~meio dia.
 3. **Diagnóstico de falha invariante ao runner** — quando o mesmo código de falha
    (`0xC0000409` etc.) aparece sob ≥2 runners, a causa **não é o runner**: o relatório
    deve classificar como "falha interna do programa" em vez de continuar alternando
@@ -98,7 +101,7 @@ certo, e abstenções corretas quando o histórico conflita. O mecanismo base fu
 ## Conclusão
 
 O NWin v0.2.0 **está apto para execução real pelo usuário** no que a fundação promete:
-abstenção honesta sem memória, aprendizado com 92% de acerto em sinal limpo, e nenhum
+abstenção honesta sem memória, aprendizado com 8/9 de acerto em sinal limpo, e nenhum
 falso FAIL. As duas fragilidades quantificadas (identidade de runner e cobertura de
 DLL) têm correção proposta e barata — recomendado fazê-las antes da fase 3 (diagnóstico),
 não antes do primeiro uso.
