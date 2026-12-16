@@ -21,3 +21,9 @@ A mesma fundação da v0.1.0 (M0: análise estática → Dicionário → Tríade
 ## Honestidade (inalterada)
 - `execution_performed: false` na análise; abstenção honesta da Tríade quando a evidência não basta.
 - `motor.ativa` permanece desligada — nada executa Wine/Proton ainda (Horizonte H2).
+
+## Correção (republicação)
+- A primeira zip da v0.2.0 saiu com o `tk_app.py` antigo (o hotfix de fonte da v0.1.0 foi revertido
+  durante o empacotamento): a GUI Tk fallback quebrava com `expected integer but got "Helvetica"`.
+- Esta republicação traz `nwin/` idêntico ao `main` pós-#15: tk_app com fonte resolvida em runtime,
+  GUI Qt presente e CLI que mostra a ajuda sem subcomando.
