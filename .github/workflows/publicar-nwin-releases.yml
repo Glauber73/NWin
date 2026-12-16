@@ -64,6 +64,8 @@ jobs:
           unzip -l "$FILE" | grep -q "$TAG/nwin/__init__.py"
           unzip -l "$FILE" | grep -q "$TAG/iniciar-nwin-gui.sh"
           unzip -l "$FILE" | grep -q "$TAG/INICIAR-AQUI.md"
+          unzip -p "$FILE" "$TAG/nwin/interface/tk_app.py" | grep -q "_resolver_familia"
+          unzip -p "$FILE" "$TAG/nwin/interface/qt_app.py" | grep -q "QFontDatabase"
 
       - name: Publicar NWin ${{ env.TAG }}
         uses: softprops/action-gh-release@v2
