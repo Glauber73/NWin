@@ -8,6 +8,7 @@ from ..contratos import RelatorioV1
 from ..ia.caderno import resumo_por_runner
 from ..ia.dsl import sintetizar_n1
 from ..ia.julgador import julgar
+from ..motor import simular
 from .dicionario import Dicionario
 
 MOTIVO_MOTOR = "execucao real requer capacidade motor.ativa; sem ela o desfecho e DESCONHECIDO"
@@ -35,7 +36,9 @@ class Ciclo:
         sintese = sintetizar_n1(entrada.necessidades, decisao, previos)
         entrada.sintese = sintese
         self.dicionario.salvar(entrada)
-        return {"decisao": decisao.to_dict(), "sintese": sintese.to_dict()}
+        simulacao = simular(sintese, entrada.necessidades, resumo)
+        return {"decisao": decisao.to_dict(), "sintese": sintese.to_dict(),
+                "simulacao": simulacao.to_dict()}
 
     def executar(self, sha256: str) -> dict:
         return {"desfecho": "DESCONHECIDO", "execution_performed": False, "motivo": MOTIVO_MOTOR}
@@ -47,10 +50,12 @@ class Ciclo:
         sintese = entrada.sintese
         abstencao = sintese.runner.abstencao if (sintese and sintese.runner) else None
         runner = runner_executado or (sintese.runner.escolha if sintese and sintese.runner else None)
+        resumo = resumo_por_runner([h.__dict__ for h in entrada.historico], self._agora())
+        simulacao = simular(sintese, entrada.necessidades, resumo)
         relatorio = RelatorioV1(
             programa={"sha256": sha256, "nome": entrada.programa.sha256[:12], "frontend": "windows"},
             fases={"analise": {"realizada": True, "resumo": "estatica"},
-                   "simulacao": {"realizada": False, "resumo": "M0: direto"},
+                   "simulacao": {"realizada": True, **simulacao.to_dict()},
                    "diagnostico": {"realizada": True, "h_p": 1.0 if abstencao else 0.0,
                                    "abstencao": abstencao},
                    "execucao": {"realizada": True, "sandbox": ambiente}},
