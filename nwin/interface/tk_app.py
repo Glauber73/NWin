@@ -23,19 +23,8 @@ CORES = {
     "destaque": "#89b4fa", "verde": "#a6e3a1", "vermelho": "#f38ba8",
     "amarelo": "#f9e2af", "ativo": "#45475a",
 }
-MONO_CANDIDATAS = ("Cascadia Mono", "Consolas", "JetBrains Mono", "DejaVu Sans Mono",
-                   "Liberation Mono", "Noto Sans Mono", "Courier")
-SANS_CANDIDATAS = ("Segoe UI", "Ubuntu", "DejaVu Sans", "Noto Sans", "Helvetica")
-
-
-def _resolver_familia(preferidas: tuple[str, ...]) -> str:
-    import tkinter.font as tkfont
-
-    disponiveis = set(tkfont.families())
-    for nome in preferidas:
-        if nome in disponiveis:
-            return nome
-    return preferidas[-1]
+MONO = ("Cascadia Mono", "Consolas", "DejaVu Sans Mono", "monospace")
+SANS = ("Segoe UI", "Helvetica", "sans-serif")
 
 
 def _raiz_padrao() -> str:
@@ -45,8 +34,6 @@ def _raiz_padrao() -> str:
 class NWinApp(tk.Tk):
     def __init__(self, raiz: str | None = None) -> None:
         super().__init__()
-        self._f_sans = _resolver_familia(SANS_CANDIDATAS)
-        self._f_mono = _resolver_familia(MONO_CANDIDATAS)
         self.title("NWin")
         self.geometry("1080x680")
         self.configure(bg=CORES["fundo"])
@@ -58,31 +45,25 @@ class NWinApp(tk.Tk):
         self._montar()
         self._mostrar("log")
 
-    def _sans(self, *resto: object) -> tuple:
-        return (self._f_sans,) + resto
-
-    def _mono(self, *resto: object) -> tuple:
-        return (self._f_mono,) + resto
-
     def _montar(self) -> None:
         lateral = tk.Frame(self, bg=CORES["painel"], width=190)
         lateral.pack(side="left", fill="y")
         lateral.pack_propagate(False)
-        tk.Label(lateral, text="  NWin", font=self._sans(16, "bold"),
+        tk.Label(lateral, text="  NWin", font=SANS + (16, "bold"),
                  fg=CORES["texto"], bg=CORES["painel"], anchor="w").pack(fill="x", pady=(18, 4))
-        tk.Label(lateral, text="  o dicionário é o produto", font=self._sans(8,),
+        tk.Label(lateral, text="  o dicionário é o produto", font=SANS + (8,),
                  fg=CORES["mudo"], bg=CORES["painel"], anchor="w").pack(fill="x", pady=(0, 18))
         self._botoes: dict[str, tk.Button] = {}
         for chave, rotulo in (("log", "Log de Execução"), ("ia", "IA"),
                               ("agente", "CLI / Agente"), ("biblioteca", "Biblioteca"),
                               ("relatorios", "Relatórios")):
-            b = tk.Button(lateral, text=rotulo, font=self._sans(10,), anchor="w", bd=0,
+            b = tk.Button(lateral, text=rotulo, font=SANS + (10,), anchor="w", bd=0,
                           fg=CORES["subtexto"], bg=CORES["painel"],
                           activebackground=CORES["ativo"], activeforeground=CORES["texto"],
                           command=lambda c=chave: self._mostrar(c))
             b.pack(fill="x", padx=8, pady=2, ipady=7)
             self._botoes[chave] = b
-        tk.Button(lateral, text="Sair", font=self._sans(10,), anchor="w", bd=0,
+        tk.Button(lateral, text="Sair", font=SANS + (10,), anchor="w", bd=0,
                   fg=CORES["mudo"], bg=CORES["painel"],
                   activebackground=CORES["ativo"], activeforeground=CORES["texto"],
                   command=self.destroy).pack(side="bottom", fill="x", padx=8, pady=8, ipady=7)
@@ -99,11 +80,11 @@ class NWinApp(tk.Tk):
     def _cabecalho(self, pai: tk.Frame, titulo: str) -> None:
         topo = tk.Frame(pai, bg=CORES["fundo"])
         topo.pack(fill="x", padx=16, pady=(14, 6))
-        tk.Label(topo, text=titulo, font=self._sans(13, "bold"),
+        tk.Label(topo, text=titulo, font=SANS + (13, "bold"),
                  fg=CORES["texto"], bg=CORES["fundo"]).pack(side="left")
 
     def _texto(self, pai: tk.Frame, altura: int | None = None) -> ScrolledText:
-        kwargs = dict(font=self._mono(10,), fg=CORES["texto"], bg=CORES["painel"],
+        kwargs = dict(font=MONO + (10,), fg=CORES["texto"], bg=CORES["painel"],
                       insertbackground=CORES["texto"], bd=0, relief="flat", wrap="word",
                       selectbackground=CORES["ativo"])
         if altura:
@@ -124,10 +105,10 @@ class NWinApp(tk.Tk):
         self._cabecalho(aba, "Log de Execução")
         barra = tk.Frame(aba, bg=CORES["fundo"])
         barra.pack(fill="x", padx=16, pady=(0, 8))
-        tk.Button(barra, text="Analisar .exe…", font=self._sans(10,), bd=0, padx=14, pady=6,
+        tk.Button(barra, text="Analisar .exe…", font=SANS + (10,), bd=0, padx=14, pady=6,
                   fg=CORES["fundo"], bg=CORES["destaque"], activebackground=CORES["texto"],
                   command=self._analisar_arquivo).pack(side="left")
-        self.log_lbl_prog = tk.Label(barra, text="", font=self._mono(9,),
+        self.log_lbl_prog = tk.Label(barra, text="", font=MONO + (9,),
                                      fg=CORES["mudo"], bg=CORES["fundo"])
         self.log_lbl_prog.pack(side="left", padx=12)
         self.log_txt = self._texto(aba)
@@ -149,11 +130,11 @@ class NWinApp(tk.Tk):
         self._cabecalho(aba, "IA — o que a Tríade está fazendo")
         barra = tk.Frame(aba, bg=CORES["fundo"])
         barra.pack(fill="x", padx=16, pady=(0, 8))
-        tk.Button(barra, text="Sintetizar", font=self._sans(10,), bd=0, padx=14, pady=6,
+        tk.Button(barra, text="Sintetizar", font=SANS + (10,), bd=0, padx=14, pady=6,
                   fg=CORES["fundo"], bg=CORES["verde"], activebackground=CORES["texto"],
                   command=self._sintetizar_atual).pack(side="left")
         self.ia_lbl = tk.Label(barra, text="nenhum programa selecionado",
-                               font=self._mono(9,), fg=CORES["mudo"], bg=CORES["fundo"])
+                               font=MONO + (9,), fg=CORES["mudo"], bg=CORES["fundo"])
         self.ia_lbl.pack(side="left", padx=12)
         self.ia_txt = self._texto(aba)
 
@@ -166,12 +147,12 @@ class NWinApp(tk.Tk):
                                      "Eu uso exatamente os mesmos serviços da GUI e do terminal.")
         entrada = tk.Frame(aba, bg=CORES["fundo"])
         entrada.pack(fill="x", padx=16, pady=(0, 14))
-        self.agente_entry = tk.Entry(entrada, font=self._mono(11,), fg=CORES["texto"],
+        self.agente_entry = tk.Entry(entrada, font=MONO + (11,), fg=CORES["texto"],
                                      bg=CORES["painel"], insertbackground=CORES["texto"],
                                      bd=0, relief="flat")
         self.agente_entry.pack(side="left", fill="x", expand=True, ipady=8, padx=(0, 8))
         self.agente_entry.bind("<Return>", lambda e: self._agente_enviar())
-        tk.Button(entrada, text="Enviar ▸", font=self._sans(10, "bold"), bd=0, padx=16, pady=8,
+        tk.Button(entrada, text="Enviar ▸", font=SANS + (10, "bold"), bd=0, padx=16, pady=8,
                   fg=CORES["fundo"], bg=CORES["destaque"], activebackground=CORES["texto"],
                   command=self._agente_enviar).pack(side="right")
 
@@ -198,13 +179,13 @@ class NWinApp(tk.Tk):
         self._cabecalho(aba, "Biblioteca — Dicionário de Necessidades")
         barra = tk.Frame(aba, bg=CORES["fundo"])
         barra.pack(fill="x", padx=16, pady=(0, 8))
-        tk.Button(barra, text="Atualizar", font=self._sans(10,), bd=0, padx=14, pady=6,
+        tk.Button(barra, text="Atualizar", font=SANS + (10,), bd=0, padx=14, pady=6,
                   fg=CORES["texto"], bg=CORES["superficie"], activebackground=CORES["ativo"],
                   command=self._biblioteca_atualizar).pack(side="left")
-        tk.Button(barra, text="Selecionar", font=self._sans(10,), bd=0, padx=14, pady=6,
+        tk.Button(barra, text="Selecionar", font=SANS + (10,), bd=0, padx=14, pady=6,
                   fg=CORES["fundo"], bg=CORES["destaque"], activebackground=CORES["texto"],
                   command=self._biblioteca_selecionar).pack(side="left", padx=8)
-        self.bib_lista = tk.Listbox(aba, font=self._mono(10,), fg=CORES["texto"],
+        self.bib_lista = tk.Listbox(aba, font=MONO + (10,), fg=CORES["texto"],
                                     bg=CORES["painel"], bd=0, relief="flat",
                                     selectbackground=CORES["ativo"], activestyle="none")
         self.bib_lista.pack(fill="both", expand=True, padx=16, pady=(0, 14))
@@ -215,13 +196,13 @@ class NWinApp(tk.Tk):
         self._cabecalho(aba, "Relatórios — evidências imutáveis")
         barra = tk.Frame(aba, bg=CORES["fundo"])
         barra.pack(fill="x", padx=16, pady=(0, 8))
-        tk.Button(barra, text="Atualizar", font=self._sans(10,), bd=0, padx=14, pady=6,
+        tk.Button(barra, text="Atualizar", font=SANS + (10,), bd=0, padx=14, pady=6,
                   fg=CORES["texto"], bg=CORES["superficie"], activebackground=CORES["ativo"],
                   command=self._relatorios_atualizar).pack(side="left")
-        tk.Button(barra, text="Ver", font=self._sans(10,), bd=0, padx=14, pady=6,
+        tk.Button(barra, text="Ver", font=SANS + (10,), bd=0, padx=14, pady=6,
                   fg=CORES["texto"], bg=CORES["superficie"], activebackground=CORES["ativo"],
                   command=self._relatorios_ver).pack(side="left", padx=8)
-        self.rel_lista = tk.Listbox(aba, font=self._mono(10,), fg=CORES["texto"],
+        self.rel_lista = tk.Listbox(aba, font=MONO + (10,), fg=CORES["texto"],
                                     bg=CORES["painel"], bd=0, relief="flat",
                                     selectbackground=CORES["ativo"], activestyle="none")
         self.rel_lista.pack(fill="both", expand=True, padx=16, pady=(0, 14))

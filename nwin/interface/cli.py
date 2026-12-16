@@ -23,7 +23,7 @@ def _sha_de(caminho: str) -> str:
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="nwin")
     p.add_argument("--raiz", default=None, help="raiz do projeto ($PROJETO_HOME)")
-    sub = p.add_subparsers(dest="cmd", required=True)
+    sub = p.add_subparsers(dest="cmd", required=False)
     a1 = sub.add_parser("analisar")
     a1.add_argument("arquivo")
     a2 = sub.add_parser("julgar")
@@ -37,6 +37,10 @@ def main(argv: list[str] | None = None) -> int:
     a4.add_argument("--erros", default="")
     a4.add_argument("--runner", default=None, help="runner realmente executado")
     args = p.parse_args(argv)
+
+    if args.cmd is None:
+        p.print_help()
+        return 0
 
     ciclo = Ciclo(Base(_raiz(args.raiz)))
     if args.cmd == "analisar":

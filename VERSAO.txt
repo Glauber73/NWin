@@ -1,0 +1,3 @@
+nwin-v0.2.0-fase2
+commit: 06a8118 (fase 3 — interface Qt)
+data: 2026-12-16T00:21:25Ztestes: 26 OK (python3 -m unittest discover -s nwin/tests)
