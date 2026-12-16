@@ -7,12 +7,13 @@ on:
         description: "Branch que contém release-staging/ com a ZIP, checksums e notas do NWin"
         required: true
         type: string
-        default: "release-staging/nwin-v0.1.0-fase2"
+        default: "main"
   push:
     branches:
-      - "release-staging/nwin-v0.1.0-fase2"
+      - "release-staging/**"
     paths:
       - "release-staging/**"
+      - ".github/workflows/publicar-nwin-releases.yml"
 
 permissions:
   contents: write
@@ -28,47 +29,58 @@ jobs:
       - name: Obter os pacotes da branch de preparação
         uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.source_ref || github.ref_name }}
+          ref: ${{ inputs.source_ref != '' && inputs.source_ref || github.ref_name }}
           path: staging
 
-      - name: Validar testes do núcleo
+      - name: Definir tag e arquivo do release
         shell: bash
         run: |
           set -euo pipefail
-          cd staging
+          TAG="${{ inputs.source_ref != '' && inputs.source_ref || github.ref_name }}"
+          TAG="${TAG#release-staging/}"
+          echo "TAG=$TAG" >> "$GITHUB_ENV"
+          echo "FILE=$TAG.zip" >> "$GITHUB_ENV"
+          echo "BODY=RELEASE_NWIN_${TAG#nwin-}.md" >> "$GITHUB_ENV"
+
+      - name: Validar testes do núcleo (com PyQt6)
+        shell: bash
+        working-directory: staging
+        run: |
+          set -euo pipefail
           python3 --version
-          python3 -m unittest discover -s nwin/tests
+          pip install PyQt6
+          QT_QPA_PLATFORM=offscreen python3 -m unittest discover -s nwin/tests
 
       - name: Validar integridade e estrutura do pacote
         shell: bash
+        working-directory: staging/release-staging
         run: |
           set -euo pipefail
-          cd staging/release-staging
-
-          file="nwin-v0.1.0-fase2.zip"
-          test -s "$file"
-          test -s "$file.sha256"
+          test -s "$FILE"
+          test -s "$FILE.sha256"
           sha256sum --check SHA256SUMS.txt
-          unzip -tq "$file"
-          sha256sum "$file" | diff -u "$file.sha256" -
-          unzip -l "$file" | grep -q "nwin-v0.1.0-fase2/nwin/__init__.py"
-          unzip -l "$file" | grep -q "nwin-v0.1.0-fase2/iniciar-nwin-gui.sh"
-          unzip -l "$file" | grep -q "nwin-v0.1.0-fase2/INICIAR-AQUI.md"
+          unzip -tq "$FILE"
+          sha256sum "$FILE" | diff -u "$FILE.sha256" -
+          unzip -l "$FILE" | grep -q "$TAG/nwin/__init__.py"
+          unzip -l "$FILE" | grep -q "$TAG/iniciar-nwin-gui.sh"
+          unzip -l "$FILE" | grep -q "$TAG/INICIAR-AQUI.md"
+          unzip -p "$FILE" "$TAG/nwin/interface/tk_app.py" | grep -q "_resolver_familia"
+          unzip -p "$FILE" "$TAG/nwin/interface/qt_app.py" | grep -q "QFontDatabase"
 
-      - name: Publicar NWin v0.1.0-fase2
+      - name: Publicar NWin ${{ env.TAG }}
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: nwin-v0.1.0-fase2
-          name: NWin v0.1.0-fase2 — Fundação · M0 · Fase 2
+          tag_name: ${{ env.TAG }}
+          name: NWin ${{ env.TAG }}
           target_commitish: main
           prerelease: false
           draft: false
           make_latest: true
           overwrite_files: true
           fail_on_unmatched_files: true
-          body_path: staging/release-staging/RELEASE_NWIN_v0.1.0-fase2.md
+          body_path: staging/release-staging/${{ env.BODY }}
           files: |
-            staging/release-staging/nwin-v0.1.0-fase2.zip
-            staging/release-staging/nwin-v0.1.0-fase2.zip.sha256
+            staging/release-staging/${{ env.FILE }}
+            staging/release-staging/${{ env.FILE }}.sha256
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
