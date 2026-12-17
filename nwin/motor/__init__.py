@@ -29,6 +29,7 @@ class PlanoExecucao:
     env: dict = field(default_factory=dict)
     argv: list[str] = field(default_factory=list)
     valido: bool = False
+    alvo: str | None = None
 
 
 @dataclass
@@ -46,7 +47,7 @@ class ResultadoSimulacao:
         return dataclasses.asdict(self)
 
 
-def planejar(sintese: Sintese) -> PlanoExecucao:
+def planejar(sintese: Sintese, alvo: str | None = None) -> PlanoExecucao:
     env: dict[str, str] = {}
     for a in sintese.atomos:
         if a.op == "env":
@@ -54,12 +55,30 @@ def planejar(sintese: Sintese) -> PlanoExecucao:
             if chave:
                 env[chave] = valor
     runner = sintese.runner.escolha if sintese.runner else None
-    return PlanoExecucao(runner, env, [runner] if runner else [], bool(runner))
+    argv = [runner] if runner else []
+    return PlanoExecucao(runner, env, argv, bool(runner), alvo)
 
 
-def executar(plano: PlanoExecucao) -> dict:
-    return {"desfecho": "DESCONHECIDO", "execution_performed": False,
-            "motivo": "capacidade motor.ativa nao habilitada; NWin nunca executa por padrao"}
+def executar(plano: PlanoExecucao, limite_s: float = 120.0,
+             permitido: bool | None = None) -> dict:
+    """Executa o plano de verdade — apenas com a capacidade `motor.ativa` habilitada.
+
+    Sem a capacidade, o desfecho é DESCONHECIDO e nada toca no alvo: o NWin
+    nunca executa por padrão. Com a capacidade, o desfecho e a assinatura de
+    falha seguem o vocabulário canônico do acervo.
+    """
+    from .. import capacidades
+    if permitido is None:
+        permitido = capacidades.ativa("motor.ativa")
+    if not permitido:
+        return {"desfecho": "DESCONHECIDO", "execution_performed": False,
+                "motivo": "capacidade motor.ativa nao habilitada; NWin nunca executa por padrao"}
+    from ..capacidades.execucao import rodar_plano
+    resultado = rodar_plano(plano, limite_s)
+    d = resultado.to_dict()
+    d["execution_performed"] = True
+    d["desfecho"] = {2: "ok", 1: "ok-ressalvas", 0: "fail"}[resultado.desfecho]
+    return d
 
 
 def simular(sintese: Sintese | None, necessidades: list, resumo: dict[str, dict]) -> ResultadoSimulacao:

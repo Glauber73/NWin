@@ -8,7 +8,8 @@ from ..contratos import RelatorioV1
 from ..ia.caderno import resumo_por_runner
 from ..ia.dsl import sintetizar_n1
 from ..ia.julgador import julgar
-from ..motor import simular
+from ..motor import executar as executar_plano
+from ..motor import planejar, simular
 from .dicionario import Dicionario
 
 MOTIVO_MOTOR = "execucao real requer capacidade motor.ativa; sem ela o desfecho e DESCONHECIDO"
@@ -40,8 +41,29 @@ class Ciclo:
         return {"decisao": decisao.to_dict(), "sintese": sintese.to_dict(),
                 "simulacao": simulacao.to_dict()}
 
-    def executar(self, sha256: str) -> dict:
-        return {"desfecho": "DESCONHECIDO", "execution_performed": False, "motivo": MOTIVO_MOTOR}
+    def executar(self, sha256: str, alvo: str | None = None,
+                 limite_s: float = 120.0) -> dict:
+        from .. import capacidades
+        if not capacidades.ativa("motor.ativa"):
+            return {"desfecho": "DESCONHECIDO", "execution_performed": False, "motivo": MOTIVO_MOTOR}
+        entrada = self.dicionario.carregar(sha256)
+        if entrada.sintese is None:
+            return {"desfecho": "DESCONHECIDO", "execution_performed": False,
+                    "motivo": "sem síntese: chame sintetizar() antes de executar"}
+        plano = planejar(entrada.sintese, alvo)
+        resultado = executar_plano(plano, limite_s, permitido=True)
+        if not resultado.get("execution_performed"):
+            return resultado
+        desfecho = {"ok": 2, "ok-ressalvas": 1, "fail": 0}.get(resultado.get("desfecho"), 1)
+        erros = []
+        if resultado.get("assinatura"):
+            erros.append({"assinatura": resultado["assinatura"],
+                          "codigo_saida": resultado.get("codigo_saida"),
+                          "tempo_esgotado": resultado.get("tempo_esgotado", False)})
+        fecho = self.fechar_ciclo(sha256, desfecho, erros, ambiente="local",
+                                  duracao_s=resultado.get("segundos", 0.0),
+                                  runner_executado=plano.runner)
+        return {"execucao": resultado, **fecho}
 
     def fechar_ciclo(self, sha256: str, desfecho: int, erros: list[dict] | None = None,
                      ambiente: str = "laboratorio", duracao_s: float = 0.0,

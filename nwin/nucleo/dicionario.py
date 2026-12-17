@@ -42,6 +42,8 @@ class Dicionario:
                           runner_executado: str | None = None) -> dict:
         sintese_aplicada = relatorio.sintese_aplicada
         runner = runner_executado or (sintese_aplicada.get("runner") or {}).get("escolha")
+        assinatura = next((e.get("assinatura") for e in relatorio.erros_detectados
+                           if isinstance(e, dict) and e.get("assinatura")), None)
         hist = EntradaHistorico(
             data=time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime(agora_ts)),
             desfecho=relatorio.desfecho,
@@ -49,6 +51,7 @@ class Dicionario:
             evidencia=relatorio_path,
             runner=runner,
             ts=agora_ts,
+            assinatura=assinatura,
         )
         antes = len(entrada.historico)
         entrada.historico.append(hist)
