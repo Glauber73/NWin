@@ -6,7 +6,8 @@ from dataclasses import dataclass, field
 
 ESTADOS_EVIDENCIA = frozenset({"OBSERVADO", "INFERIDO", "CONFIRMADO_EM_TESTE", "DESCONHECIDO"})
 OPS_ATOMO = frozenset({"verbo", "override", "env", "runner", "winver", "dxvk", "dxvk_conf"})
-MOTIVOS_ABSTENCAO = frozenset({"conflito_memoria", "evidencia_insuficiente", "entropia_alta"})
+MOTIVOS_ABSTENCAO = frozenset({"conflito_memoria", "evidencia_insuficiente", "entropia_alta",
+                               "falha_interna_programa", "falha_sistemica"})
 
 
 class ErroContrato(ValueError):
@@ -121,6 +122,7 @@ class EntradaHistorico:
     runner: str | None = None
     peso: float = 0.0
     ts: float = 0.0
+    assinatura: str | None = None
 
     def __post_init__(self) -> None:
         _exigir(self.desfecho in (0, 1, 2), "desfecho invalido (0,1,2)")

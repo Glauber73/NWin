@@ -27,8 +27,8 @@ RESUMO_CONFLITO = {"proton:latest": {"positivo": 1.0, "negativo": 2.9, "parcial"
 
 class TestSimulacaoPrevoo(unittest.TestCase):
     def test_pass_com_cura(self):
-        needs = [Necessidade("runtime.msvc.2008", "OBSERVADO", [], 0.9)]
-        atomos = [Atomo("verbo", "vcrun2008", "INFERIDO", alvo="runtime.msvc.2008")]
+        needs = [Necessidade("regra.vcrun2008", "OBSERVADO", [], 0.9)]
+        atomos = [Atomo("verbo", "vcrun2008", "INFERIDO", alvo="regra.vcrun2008")]
         r = simular(_sintese("proton:latest", atomos), needs, RESUMO_OK)
         self.assertEqual(r.veredito, "PASS")
         self.assertEqual(r.condenacoes, [])
@@ -49,11 +49,11 @@ class TestSimulacaoPrevoo(unittest.TestCase):
         self.assertEqual(r.veredito, "FAIL")
 
     def test_nao_cobertos_honestos(self):
-        needs = [Necessidade("runtime.d3dx9", "OBSERVADO", [], 0.9),
-                 Necessidade("api.graphics.d3d11", "OBSERVADO", [], 0.9)]
+        needs = [Necessidade("regra.d3dx9", "OBSERVADO", [], 0.9),
+                 Necessidade("regra.d3d9-11", "OBSERVADO", [], 0.9)]
         r = simular(_sintese("proton:latest"), needs, RESUMO_OK)
-        self.assertIn("runtime.d3dx9", r.nao_cobertos)
-        self.assertNotIn("api.graphics.d3d11", r.nao_cobertos)
+        self.assertIn("regra.d3dx9", r.nao_cobertos)
+        self.assertNotIn("regra.d3d9-11", r.nao_cobertos)
 
 
 class TestAgente(unittest.TestCase):
@@ -72,7 +72,7 @@ class TestAgente(unittest.TestCase):
 
     def test_fluxo_conversacional_completo(self):
         r1 = self.agente.executar(f"analisar {self.exe}")
-        self.assertIn("runtime.msvc.2008", r1)
+        self.assertIn("regra.vcrun2008", r1)
         r2 = self.agente.executar(f"julgar {self.exe}")
         self.assertIn("entropia_alta", r2)
         r3 = self.agente.executar(f"ciclo {self.exe} 2 proton:latest")
