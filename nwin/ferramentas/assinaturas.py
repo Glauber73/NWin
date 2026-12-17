@@ -7,6 +7,7 @@ ASSINATURAS = frozenset({
     "vram-ocupada", "crash-precoce", "falha-repetida", "c0000409", "excecao-fatal",
     "dxvk-ausente", "stack-overflow", "zero-curto", "gamemode-sem-efeito", "d3d12-nativa",
     "proton-drive", "saida-255-limpa", "vk-surface-lost", "runner-sumiu", "exec-format-error",
+    "c0000135", "tempo-esgotado",
 })
 
 NOISE_HINTS = tuple(re.compile(p, re.IGNORECASE) for p in (
@@ -18,6 +19,7 @@ NOISE_HINTS = tuple(re.compile(p, re.IGNORECASE) for p in (
 _MAPA = (
     (re.compile(r"Exec format error", re.IGNORECASE), "exec-format-error"),
     (re.compile(r"c0000409|STATUS_STACK_BUFFER_OVERRUN", re.IGNORECASE), "c0000409"),
+    (re.compile(r"c0000135|import_dll Library|module[^\n]*\.dll[^\n]*not found", re.IGNORECASE), "c0000135"),
     (re.compile(r"Unhandled page fault|STATUS_ACCESS_VIOLATION|c0000005", re.IGNORECASE), "excecao-fatal"),
     (re.compile(r"stack overflow|0xC00000FD", re.IGNORECASE), "stack-overflow"),
     (re.compile(r"out of (video )?memory|VK_ERROR_OUT_OF_DEVICE_MEMORY|VRAM", re.IGNORECASE), "vram-ocupada"),

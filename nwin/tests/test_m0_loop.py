@@ -33,10 +33,10 @@ class TestLoopM0(unittest.TestCase):
         entrada = self.ciclo.analisar(str(self.exe))
         self.assertFalse(entrada["analise"]["execution_performed"])
         ids = {n["id"] for n in entrada["necessidades"]}
-        self.assertIn("runtime.msvc.2008", ids)
-        self.assertIn("api.graphics.d3d11", ids)
+        self.assertIn("regra.vcrun2008", ids)
+        self.assertIn("regra.d3d9-11", ids)
         por_estado = {n["id"]: n["estado"] for n in entrada["necessidades"]}
-        self.assertEqual(por_estado["runtime.msvc.2008"], "OBSERVADO")
+        self.assertEqual(por_estado["regra.vcrun2008"], "OBSERVADO")
 
     def test_loop_fecha_e_aprende(self):
         sha = self._sha()

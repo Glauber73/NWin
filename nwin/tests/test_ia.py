@@ -30,7 +30,7 @@ class TestCaderno(unittest.TestCase):
 
 class TestJulgador(unittest.TestCase):
     def test_abstencao_sem_historico(self):
-        needs = [Necessidade("api.graphics.d3d11", "INFERIDO", [], 0.4)]
+        needs = [Necessidade("regra.d3d9-11", "INFERIDO", [], 0.4)]
         d = julgar(needs, {})
         self.assertIsNone(d.escolha)
         self.assertEqual(d.abstencao["motivo"], "evidencia_insuficiente")
@@ -52,7 +52,7 @@ class TestJulgador(unittest.TestCase):
 
     def test_abstencao_por_entropia(self):
         cand = [f"runner{i}" for i in range(6)]
-        observada = [Necessidade("api.graphics.d3d11", "OBSERVADO", [], 0.9)]
+        observada = [Necessidade("regra.d3d9-11", "OBSERVADO", [], 0.9)]
         d = julgar(observada, {}, candidatos=cand)
         self.assertIsNone(d.escolha)
         self.assertEqual(d.abstencao["motivo"], "entropia_alta")

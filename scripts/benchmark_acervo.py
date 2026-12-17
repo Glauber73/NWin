@@ -22,7 +22,7 @@ from nwin.contratos import Necessidade
 from nwin.ia.caderno import resumo_por_runner
 from nwin.ia.dsl import sintetizar_n1
 from nwin.ia.julgador import julgar
-from nwin.ia.percepcao import _MAPA_DLL
+from nwin.ia.regras import REGRAS_DLL
 from nwin.motor import simular
 
 RAIZ = Path(__file__).resolve().parent
@@ -95,7 +95,7 @@ def main() -> int:
     regra_total = 0
     dll_cobertas_nwin: set[str] = set()
     dll_desconhecidas_nwin: dict[str, int] = {}
-    mapa_nwin = {padrao for padrao, _id, _c in _MAPA_DLL}
+    mapa_nwin = {dll.lower() for dll in REGRAS_DLL}
 
     for sha, regs in sorted(grupos.items()):
         historico: list[dict] = []
@@ -103,7 +103,7 @@ def main() -> int:
             agora = reg["_ts"]
             resumo = resumo_por_runner(historico, agora)
             needs = necessidades_nwin(reg)
-            decisao = julgar(needs, resumo, None)
+            decisao = julgar(needs, resumo, None, historico=historico)
             previos = {n.id: n.estado for n in needs}
             sintese = sintetizar_n1(needs, decisao, previos)
             simulacao = simular(sintese, needs, resumo)
@@ -126,7 +126,8 @@ def main() -> int:
                 else:
                     dll_desconhecidas_nwin[dll] = dll_desconhecidas_nwin.get(dll, 0) + 1
             historico.append({"runner": reg["runner"], "desfecho": desfecho,
-                              "ambiente": "acervo", "ts": agora})
+                              "ambiente": "acervo", "ts": agora,
+                              "assinatura": reg.get("assinatura")})
 
     com_previo = [d for d in linhas if d["previo"]]
     sem_previo = [d for d in linhas if not d["previo"]]
