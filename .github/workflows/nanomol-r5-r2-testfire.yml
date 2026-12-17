@@ -47,8 +47,8 @@ jobs:
       PYTHONUNBUFFERED: "1"
       PYTHONDONTWRITEBYTECODE: "1"
       QT_QPA_PLATFORM: offscreen
-      NANOCORE_HOME: ${{ runner.temp }}/nanomol-data
-      HOME: ${{ runner.temp }}/nanomol-home
+      NANOCORE_HOME: /tmp/nanomol-data
+      HOME: /tmp/nanomol-home
     steps:
       - name: Preparar runner
         shell: bash
