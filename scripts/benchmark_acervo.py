@@ -54,9 +54,9 @@ def necessidades_nwin(reg: dict) -> list[Necessidade]:
     return saida
 
 
-def carregar_a() -> dict[str, list[dict]]:
+def carregar_a(caminho: Path) -> dict[str, list[dict]]:
     grupos: dict[str, list[dict]] = {}
-    for linha in (CORPUS / "corpus_a.jsonl").read_text(encoding="utf-8").splitlines():
+    for linha in caminho.read_text(encoding="utf-8").splitlines():
         if not linha.strip():
             continue
         reg = json.loads(linha)
@@ -67,10 +67,10 @@ def carregar_a() -> dict[str, list[dict]]:
     return grupos
 
 
-def carregar_b() -> list[dict]:
+def carregar_b(caminho: Path) -> list[dict]:
     vistos: set[tuple] = set()
     saida: list[dict] = []
-    for linha in (CORPUS / "corpus_b.jsonl").read_text(encoding="utf-8").splitlines():
+    for linha in caminho.read_text(encoding="utf-8").splitlines():
         if not linha.strip():
             continue
         partes = linha.split("|")
@@ -88,8 +88,10 @@ def carregar_b() -> list[dict]:
 
 
 def main() -> int:
-    grupos = carregar_a()
-    corpus_b = carregar_b()
+    corpus_a = Path(sys.argv[1]) if len(sys.argv) > 1 else CORPUS / "corpus_a.jsonl"
+    corpus_b_c = Path(sys.argv[2]) if len(sys.argv) > 2 else CORPUS / "corpus_b.jsonl"
+    grupos = carregar_a(corpus_a)
+    corpus_b = carregar_b(corpus_b_c)
     linhas: list[dict] = []
     regra_conhecida = 0
     regra_total = 0
@@ -211,7 +213,7 @@ def main() -> int:
         "esquema_b_por_jogo": resumo_b,
         "decisoes": linhas,
     }
-    destino = RAIZ.parent / "evidencias" / "benchmark-acervo.json"
+    destino = Path(sys.argv[3]) if len(sys.argv) > 3 else RAIZ.parent / "evidencias" / "benchmark-acervo.json"
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(json.dumps(saida, ensure_ascii=False, indent=1), encoding="utf-8")
 
