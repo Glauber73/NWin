@@ -10,19 +10,33 @@ from __future__ import annotations
 import html
 import json
 import os
+import shutil
 import sys
 from pathlib import Path
 
-from PyQt6.QtCore import Qt
+from PyQt6.QtCore import Qt, QThread, pyqtSignal
 from PyQt6.QtGui import QFont, QFontDatabase, QKeySequence, QShortcut
 from PyQt6.QtWidgets import (
-    QApplication, QComboBox, QDialog, QFileDialog, QFrame, QGridLayout,
-    QHBoxLayout, QLabel, QLineEdit, QListWidget, QMainWindow, QMessageBox,
-    QPlainTextEdit, QPushButton, QStackedWidget, QVBoxLayout, QWidget,
+    QApplication, QCheckBox, QComboBox, QDialog, QFileDialog, QFrame, QGridLayout,
+    QHeaderView, QHBoxLayout, QLabel, QLineEdit, QListWidget, QMainWindow, QMessageBox,
+    QPlainTextEdit, QPushButton, QStackedWidget, QTableWidget, QTableWidgetItem,
+    QVBoxLayout, QWidget,
 )
 
+from .. import capacidades
 from ..nucleo.coordenacao import Ciclo
 from .agente import Agente
+
+
+def detectar_runners() -> list[str]:
+    achados: list[str] = []
+    for familia, rotulo in (("wine", "wine:system"), ("proton", "proton:detectado")):
+        for binario in ("wine", "wine64", "umu-run", "proton"):
+            if shutil.which(binario):
+                if rotulo not in achados:
+                    achados.append(rotulo)
+                break
+    return ["auto (Tríade)"] + achados
 
 TEMAS: dict[str, dict[str, str]] = {
     "Estrelar": {
@@ -107,6 +121,58 @@ class JanelaRelatorio(QDialog):
             conteudo = f"falha ao ler relatório: {e}"
         t_txt.setPlainText(conteudo)
         v.addWidget(t_txt)
+
+
+class TrabalhoExecucao(QThread):
+    """A cadeia completa (analisar → sintetizar → executar) fora da thread da UI."""
+    linha = pyqtSignal(str, str)
+    concluido = pyqtSignal(dict)
+    falhou = pyqtSignal(str)
+
+    def __init__(self, ciclo: Ciclo, alvo: str, candidatos: list[str] | None = None,
+                 limite_s: float = 120.0, pai=None) -> None:
+        super().__init__(pai)
+        self.ciclo = ciclo
+        self.alvo = alvo
+        self.candidatos = candidatos
+        self.limite_s = limite_s
+
+    def run(self) -> None:
+        try:
+            self.linha.emit(f"rota: análise estática de {Path(self.alvo).name}", "destaque")
+            analise = self.ciclo.analisar(self.alvo)
+            sha = analise["programa"]["sha256"]
+            self.linha.emit(f"sha256 {sha}", "mudo")
+            for n in analise["necessidades"]:
+                self.linha.emit(f"necessidade {n['id']} [{n['estado']}] conf={n['confianca']}", "mudo")
+            self.linha.emit("rota: julgamento da Tríade", "destaque")
+            julgado = self.ciclo.sintetizar(sha, self.candidatos)
+            dec = julgado["decisao"]
+            if dec["abstencao"]:
+                self.linha.emit(f"abstenção honesta: {dec['abstencao']['motivo']} — {dec['abstencao']['detalhe']}", "amarelo")
+            else:
+                self.linha.emit(f"escolha: {dec['escolha']} [{dec['estado']}]", "verde")
+            self.linha.emit(f"pré-voo: {julgado['simulacao']['veredito']}", "destaque")
+            for a in julgado["simulacao"]["avisos"]:
+                self.linha.emit(f"aviso: {a}", "amarelo")
+            self.linha.emit("rota: execução real", "destaque")
+            fecho = self.ciclo.executar(sha, alvo=self.alvo, limite_s=self.limite_s)
+            if not fecho.get("execution_performed"):
+                self.linha.emit(f"execução não realizada: {fecho.get('motivo')}", "amarelo")
+                self.concluido.emit({"sha": sha, "fecho": fecho, "julgado": julgado})
+                return
+            ex = fecho["execucao"]
+            tag = {"ok": "verde", "ok-ressalvas": "amarelo", "fail": "vermelho"}.get(ex["desfecho"], "texto")
+            self.linha.emit(f"desfecho: {ex['desfecho']} em {ex['segundos']}s", tag)
+            if ex.get("assinatura"):
+                self.linha.emit(f"assinatura: {ex['assinatura']}", "amarelo")
+            for r in ex.get("ressalvas", []):
+                self.linha.emit(f"ressalva: {r}", "mudo")
+            for l in ex.get("cauda_do_log", [])[-12:]:
+                self.linha.emit(f"  | {l}", "mudo")
+            self.concluido.emit({"sha": sha, "fecho": fecho, "julgado": julgado})
+        except Exception as e:
+            self.falhou.emit(str(e))
 
 
 class NWinQt(QMainWindow):
@@ -234,9 +300,28 @@ class NWinQt(QMainWindow):
 
     def _aba_log(self) -> None:
         pagina, v, barra = self._pagina("Log de Execução")
-        b = self._botao("Analisar .exe…", primario=True)
-        b.clicked.connect(self._analisar_arquivo)
-        barra.addWidget(b)
+        self.omnibox = QLineEdit()
+        self.omnibox.setPlaceholderText("caminho do .exe…")
+        self.omnibox.returnPressed.connect(self._analisar_do_omnibox)
+        barra.addWidget(self.omnibox, 1)
+        b_procurar = self._botao("Procurar")
+        b_procurar.clicked.connect(self._escolher_arquivo)
+        barra.addWidget(b_procurar)
+        self.combo_runner = QComboBox()
+        self.combo_runner.addItems(detectar_runners())
+        self.combo_runner.setToolTip("auto = a Tríade decide; senão força o candidato")
+        barra.addWidget(self.combo_runner)
+        self.chk_motor = QCheckBox("execução real")
+        self.chk_motor.setToolTip("habilita a capacidade motor.ativa; desligada, nada é executado")
+        self.chk_motor.toggled.connect(
+            lambda ligado: capacidades.habilitar("motor.ativa", ligado))
+        barra.addWidget(self.chk_motor)
+        b_analisar = self._botao("Analisar", primario=True)
+        b_analisar.clicked.connect(self._analisar_do_omnibox)
+        barra.addWidget(b_analisar)
+        self.btn_executar = self._botao("⚡ Analisar & Executar", primario=True)
+        self.btn_executar.clicked.connect(self._executar_do_omnibox)
+        barra.addWidget(self.btn_executar)
         self.log_prog = QLabel("nenhum programa selecionado")
         self.log_prog.setObjectName("mudo")
         barra.addWidget(self.log_prog)
@@ -245,7 +330,70 @@ class NWinQt(QMainWindow):
         v.addWidget(self.log_txt, 1)
         self.pilha.addWidget(pagina)
         self._log("NWin pronto. A análise estática nunca executa o alvo.\n"
-                  "Use “Analisar .exe…” para catalogar um programa.\n", "mudo")
+                  "Marque “execução real” para autorizar o motor; sem isso, só análise.\n", "mudo")
+
+    def _escolher_arquivo(self) -> None:
+        caminho, _ = QFileDialog.getOpenFileName(self, "Programa a analisar", "",
+                                                 "Executáveis (*.exe *.dll);;Todos (*)")
+        if caminho:
+            self.omnibox.setText(caminho)
+
+    def _candidatos_do_combo(self) -> list[str] | None:
+        atual = self.combo_runner.currentText()
+        return None if atual.startswith("auto") else [atual]
+
+    def _analisar_do_omnibox(self) -> None:
+        caminho = self.omnibox.text().strip()
+        if not caminho:
+            self._log("omnibox vazio: informe o caminho do .exe", "amarelo")
+            return
+        self._analisar_caminho(caminho)
+
+    def _analisar_caminho(self, caminho: str) -> None:
+        try:
+            d = self.ciclo.analisar(caminho)
+        except Exception as e:
+            self._log(f"✖ falha na análise: {e}", "vermelho")
+            return
+        self.sha_atual = d["programa"]["sha256"]
+        nome = Path(caminho).name
+        self.log_prog.setText(f"{nome} · {self.sha_atual[:12]}")
+        self.ia_lbl.setText(self.sha_atual[:12])
+        self.led.setText("● análise pronta")
+        self._log(f"✔ analisado: {nome}", "verde")
+        self._log(f"  sha256: {self.sha_atual}")
+        for n in d["necessidades"]:
+            self._log(f"  necessidade: {n['id']} [{n['estado']}] conf={n['confianca']}")
+        self._log(f"  execution_performed: {d['analise']['execution_performed']}")
+
+    def _executar_do_omnibox(self) -> None:
+        caminho = self.omnibox.text().strip()
+        if not caminho or not Path(caminho).exists():
+            self._log("✖ caminho inexistente no omnibox", "vermelho")
+            return
+        self.btn_executar.setEnabled(False)
+        self.led.setText("● executando…")
+        self.trabalho = TrabalhoExecucao(self.ciclo, caminho,
+                                         candidatos=self._candidatos_do_combo())
+        self.trabalho.linha.connect(self._log)
+        self.trabalho.falhou.connect(self._execucao_falhou)
+        self.trabalho.concluido.connect(self._execucao_concluida)
+        self.trabalho.start()
+
+    def _execucao_falhou(self, mensagem: str) -> None:
+        self.btn_executar.setEnabled(True)
+        self.led.setText("● erro")
+        self._log(f"✖ {mensagem}", "vermelho")
+
+    def _execucao_concluida(self, resultado: dict) -> None:
+        self.btn_executar.setEnabled(True)
+        fecho = resultado.get("fecho", {})
+        desfecho = fecho.get("desfecho", "DESCONHECIDO")
+        cor = {"ok": "verde", "ok-ressalvas": "amarelo"}.get(desfecho, "vermelho")
+        self.led.setText(f"● ciclo fechado: {desfecho}")
+        self._log(f"✔ ciclo fechado — desfecho {desfecho}; relatório em {fecho.get('relatorio', '?')}", cor)
+        self._biblioteca_atualizar()
+        self._relatorios_atualizar()
 
     def _aba_ia(self) -> None:
         pagina, v, barra = self._pagina("IA — o que a Tríade está fazendo")
@@ -282,16 +430,36 @@ class NWinQt(QMainWindow):
         pagina, v, barra = self._pagina("Biblioteca — Dicionário de Necessidades")
         b1 = self._botao("Atualizar")
         b1.clicked.connect(self._biblioteca_atualizar)
-        b2 = self._botao("Selecionar", primario=True)
-        b2.clicked.connect(self._biblioteca_selecionar)
         barra.addWidget(b1)
-        barra.addWidget(b2)
         barra.addStretch(1)
-        self.bib_lista = QListWidget()
-        self.bib_lista.setObjectName("lista")
-        self.bib_lista.itemDoubleClicked.connect(lambda _i: self._biblioteca_selecionar())
-        v.addWidget(self.bib_lista, 1)
+        self.bib_tabela = QTableWidget(0, 4)
+        self.bib_tabela.setObjectName("tabela")
+        self.bib_tabela.setHorizontalHeaderLabels(["Programa", "Execuções", "Síntese", "Ação"])
+        self.bib_tabela.horizontalHeader().setSectionResizeMode(0, QHeaderView.ResizeMode.Stretch)
+        self.bib_tabela.verticalHeader().setVisible(False)
+        self.bib_tabela.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
+        v.addWidget(self.bib_tabela, 1)
         self.pilha.addWidget(pagina)
+
+    def _biblioteca_atualizar(self) -> None:
+        programas = sorted(self.ciclo.dicionario.base.listar_programas(),
+                           key=lambda p: p["sha256"])
+        self.bib_tabela.setRowCount(len(programas))
+        for linha, p in enumerate(programas):
+            sha = p["sha256"]
+            self.bib_tabela.setItem(linha, 0, QTableWidgetItem(sha[:12]))
+            self.bib_tabela.setItem(linha, 1, QTableWidgetItem(str(p.get("execucoes", 0))))
+            self.bib_tabela.setItem(linha, 2, QTableWidgetItem("✔" if p.get("sintese") else "—"))
+            b = self._botao("▶ Abrir")
+            b.clicked.connect(lambda _=False, s=sha: self._biblioteca_abrir(s))
+            self.bib_tabela.setCellWidget(linha, 3, b)
+
+    def _biblioteca_abrir(self, sha: str) -> None:
+        self.sha_atual = sha
+        self.ia_lbl.setText(sha[:12])
+        self.log_prog.setText(f"{sha[:12]} · da biblioteca")
+        self._mostrar("ia")
+        self._sintetizar_atual()
 
     def _aba_relatorios(self) -> None:
         pagina, v, barra = self._pagina("Relatórios — evidências imutáveis")
@@ -389,33 +557,12 @@ class NWinQt(QMainWindow):
         else:
             self.log_txt.appendHtml(html.escape(texto))
 
-    def _analisar_arquivo(self) -> None:
-        caminho, _ = QFileDialog.getOpenFileName(self, "Programa a analisar", "",
-                                                 "Executáveis (*.exe *.dll);;Todos (*)")
-        if not caminho:
-            return
-        try:
-            d = self.ciclo.analisar(caminho)
-        except Exception as e:
-            self._log(f"✖ falha na análise: {e}", "vermelho")
-            return
-        self.sha_atual = d["programa"]["sha256"]
-        nome = Path(caminho).name
-        self.log_prog.setText(f"{nome} · {self.sha_atual[:12]}")
-        self.ia_lbl.setText(self.sha_atual[:12])
-        self.led.setText("● análise pronta")
-        self._log(f"✔ analisado: {nome}", "verde")
-        self._log(f"  sha256: {self.sha_atual}")
-        for n in d["necessidades"]:
-            self._log(f"  necessidade: {n['id']} [{n['estado']}] conf={n['confianca']}")
-        self._log(f"  execution_performed: {d['analise']['execution_performed']}")
-
     def _sintetizar_atual(self) -> None:
         if not self.sha_atual:
             QMessageBox.information(self, "NWin", "Analise um programa primeiro (aba Log).")
             return
         try:
-            d = self.ciclo.sintetizar(self.sha_atual)
+            d = self.ciclo.sintetizar(self.sha_atual, self._candidatos_do_combo())
         except Exception as e:
             QMessageBox.critical(self, "NWin", f"falha na síntese: {e}")
             return
@@ -478,27 +625,6 @@ class NWinQt(QMainWindow):
         self._agente_dizer("voce", texto)
         resposta = self.agente.executar(texto)
         self._agente_dizer("erro" if resposta.startswith("erro:") else "agente", resposta)
-
-    def _biblioteca_atualizar(self) -> None:
-        self.bib_lista.clear()
-        for p in self.ciclo.dicionario.base.listar_programas():
-            self.bib_lista.addItem(
-                f"{p['sha256'][:12]}  execuções={p['execucoes']}  sintese={'✔' if p['sintese'] else '—'}")
-
-    def _biblioteca_selecionar(self) -> None:
-        itens = self.bib_lista.selectedItems()
-        if not itens:
-            QMessageBox.information(self, "NWin", "Selecione um programa na lista.")
-            return
-        sha12 = itens[0].text().split()[0]
-        for p in self.ciclo.dicionario.base.listar_programas():
-            if p["sha256"].startswith(sha12):
-                self.sha_atual = p["sha256"]
-                self.ia_lbl.setText(sha12)
-                self.log_prog.setText(f"{sha12} · da biblioteca")
-                self._mostrar("ia")
-                self._sintetizar_atual()
-                return
 
     def _relatorios_atualizar(self) -> None:
         self.rel_lista.clear()
